@@ -23,9 +23,14 @@ export default function LoaContentCell(props: {
   const isInactiveWeekday =
     cell.role === 'weekdayContent' && !isWeekdayActive(cell.weekdays, CYCLE_POLICY);
   const isRestGaugeBelowThreshold =
-    cell.role === 'restGauge' && cell.restGauge < cell.restGaugeSkipThreshold;
-  const isSkipped = isInactiveWeekday || isRestGaugeBelowThreshold;
-  const tooltip = cell.role === 'restGauge' ? `휴식게이지 ${cell.restGauge}` : undefined;
+    cell.role === 'restGauge' && cell.restGauge < cell.restGaugeUnavailableThreshold;
+  const isUnavailable = isInactiveWeekday || isRestGaugeBelowThreshold;
+  const tooltip =
+    cell.role === 'restGauge'
+      ? `휴식게이지 ${cell.restGauge}${
+          !isRestGaugeBelowThreshold && cell.checkboxState === 'skip' ? ' · 수동 스킵' : ''
+        }`
+      : undefined;
 
   function handleChange(next: TTaskTableCellValue) {
     onChange(commitCellWrite(next, CYCLE_POLICY));
@@ -40,7 +45,7 @@ export default function LoaContentCell(props: {
     <>
       <ContentCell
         cell={cell}
-        isSkipped={isSkipped}
+        isUnavailable={isUnavailable}
         tooltip={tooltip}
         onChange={handleChange}
         onEdit={() => setIsCellSettingsModalOpen(true)}

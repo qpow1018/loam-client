@@ -63,10 +63,10 @@ export type TTaskTableCellValueRestGauge = {
   cycleKey: string;
   lastAccumulatedCycleKey: string;
   resetPeriod: TTaskTableResetPeriod;
-  checkboxState: TTaskTableCheckboxState;
+  checkboxState: TTaskTableCheckboxState | 'skip';
   checkboxLabel: string;
   restGauge: number;
-  restGaugeSkipThreshold: number;
+  restGaugeUnavailableThreshold: number;
 };
 
 export type TTaskTableCellValueWeekdayContent = {

@@ -8,23 +8,34 @@ import TextEditModal from './textEditModal/TextEditModal';
 
 import styles from './contentCell.module.scss';
 
-import { MdCheckBox, MdCheckBoxOutlineBlank, MdPause } from 'react-icons/md';
+import {
+  MdCheckBox,
+  MdCheckBoxOutlineBlank,
+  MdIndeterminateCheckBox,
+  MdPause,
+} from 'react-icons/md';
 
-type TDisplayState = 'checked' | 'unchecked' | 'skip' | null;
+type TDisplayState = 'checked' | 'unchecked' | 'unavailable' | 'skip' | null;
+
+const REST_GAUGE_NEXT_STATE = {
+  unchecked: 'checked',
+  checked: 'skip',
+  skip: 'unchecked',
+} as const;
 
 export default function ContentCell(props: {
   cell: TTaskTableCellValue;
-  isSkipped: boolean;
+  isUnavailable: boolean;
   tooltip?: string;
   onChange: (next: TTaskTableCellValue) => void;
   onEdit: () => void;
 }) {
-  const { cell, isSkipped, tooltip, onChange, onEdit } = props;
+  const { cell, isUnavailable, tooltip, onChange, onEdit } = props;
 
   const [isTextEditModalOpen, setIsTextEditModalOpen] = useState(false);
 
   const displayedState: TDisplayState =
-    cell.role === 'text' ? null : isSkipped ? 'skip' : cell.checkboxState;
+    cell.role === 'text' ? null : isUnavailable ? 'unavailable' : cell.checkboxState;
   const displayedText = cell.role === 'text' ? cell.text : cell.checkboxLabel;
 
   function handleClick() {
@@ -32,7 +43,12 @@ export default function ContentCell(props: {
       setIsTextEditModalOpen(true);
       return;
     }
-    if (isSkipped) return;
+    if (isUnavailable) return;
+
+    if (cell.role === 'restGauge') {
+      onChange({ ...cell, checkboxState: REST_GAUGE_NEXT_STATE[cell.checkboxState] });
+      return;
+    }
 
     onChange({
       ...cell,
@@ -83,8 +99,10 @@ function renderStateIcon(state: TDisplayState) {
       return <MdCheckBox size={18} />;
     case 'unchecked':
       return <MdCheckBoxOutlineBlank size={18} />;
-    case 'skip':
+    case 'unavailable':
       return <MdPause size={18} />;
+    case 'skip':
+      return <MdIndeterminateCheckBox size={18} aria-label="수동 스킵" />;
     case null:
       return null;
   }
