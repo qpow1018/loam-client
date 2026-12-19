@@ -13,16 +13,14 @@ export type THeaderMenu = {
 };
 
 type THeaderProps = {
-  theme: 'mint' | 'rose';
   homeLink: string;
   primaryMenus: THeaderMenu[];
-  gameSwitchMenu: THeaderMenu;
   settingsMenu: THeaderMenu;
   backupReminderLink?: string;
 };
 
 export default function Header(props: THeaderProps) {
-  const { theme, homeLink, primaryMenus, gameSwitchMenu, settingsMenu, backupReminderLink } = props;
+  const { homeLink, primaryMenus, settingsMenu, backupReminderLink } = props;
   const pathname = usePathname();
 
   function renderMenu(menu: THeaderMenu) {
@@ -42,7 +40,7 @@ export default function Header(props: THeaderProps) {
   }
 
   return (
-    <header className={`${styles['header']} ${styles[`is-${theme}`]}`}>
+    <header className={styles['header']}>
       <Link href={homeLink} className={styles['logo']} aria-label="LoaM 홈">
         LoaM
       </Link>
@@ -58,8 +56,6 @@ export default function Header(props: THeaderProps) {
       </nav>
 
       <nav className={styles['utility-navigation']} aria-label="보조 메뉴">
-        {renderMenu(gameSwitchMenu)}
-        <span aria-hidden="true" className={styles['navigation-divider']} />
         {renderMenu(settingsMenu)}
       </nav>
     </header>

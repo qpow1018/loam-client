@@ -8,23 +8,7 @@
   padding: 0 16px;
   height: $header-height;
 
-  &.is-mint {
-    background-color: $mint;
-
-    .navigation-link:hover,
-    .navigation-link.is-active {
-      background-color: $mint-surface;
-    }
-  }
-
-  &.is-rose {
-    background-color: $rose;
-
-    .navigation-link:hover,
-    .navigation-link.is-active {
-      background-color: $rose-surface;
-    }
-  }
+  background-color: $mint;
 
   .logo {
     font-size: 16px;
@@ -61,6 +45,11 @@
     color: $text-primary;
     border-radius: $border-radius;
     text-decoration: none;
+
+    &:hover,
+    &.is-active {
+      background-color: $mint-surface;
+    }
   }
 
   .backup-reminder-slot {
@@ -70,14 +59,10 @@
 
     .navigation-divider {
       margin: 0 16px;
+      width: 1px;
+      height: 32px;
+      background-color: rgba($white, 0.35);
     }
-  }
-
-  .navigation-divider {
-    margin: 0 10px;
-    width: 1px;
-    height: 32px;
-    background-color: rgba($white, 0.35);
   }
 
   .backup-reminder {

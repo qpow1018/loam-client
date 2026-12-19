@@ -1,22 +1,11 @@
 import { StorageKey } from '@/utils/storage';
 
-const BACKUP_SCHEMA_VERSION = 2;
-
-const BACKUP_STORAGE_KEYS_BY_VERSION = {
-  1: [StorageKey.LOADO_TABLE, StorageKey.LOADO_MEMOS],
-  2: [
-    StorageKey.LOADO_TABLE,
-    StorageKey.LOADO_MEMOS,
-    StorageKey.MAPLEDO_TABLE,
-    StorageKey.MAPLEDO_MEMOS,
-  ],
-} as const;
-
-const BACKUP_STORAGE_KEYS = BACKUP_STORAGE_KEYS_BY_VERSION[BACKUP_SCHEMA_VERSION];
+const BACKUP_SCHEMA_VERSION = 3;
+const BACKUP_STORAGE_KEYS = [StorageKey.LOADO_TABLE, StorageKey.LOADO_MEMOS] as const;
 
 export type TBackupPayload = {
   app: 'loam-client';
-  version: keyof typeof BACKUP_STORAGE_KEYS_BY_VERSION;
+  version: 1 | 2 | typeof BACKUP_SCHEMA_VERSION;
   exportedAt: string;
   data: Partial<Record<string, unknown>>;
 };
@@ -81,16 +70,16 @@ export function isBackupPayload(value: unknown): value is TBackupPayload {
   const candidate = value as Partial<TBackupPayload>;
   return (
     candidate.app === 'loam-client' &&
-    (candidate.version === 1 || candidate.version === BACKUP_SCHEMA_VERSION) &&
+    (candidate.version === 1 ||
+      candidate.version === 2 ||
+      candidate.version === BACKUP_SCHEMA_VERSION) &&
     candidate.data !== null &&
     typeof candidate.data === 'object'
   );
 }
 
 export function restoreBackupPayload(backup: TBackupPayload): void {
-  const storageKeys = BACKUP_STORAGE_KEYS_BY_VERSION[backup.version];
-
-  for (const key of storageKeys) {
+  for (const key of BACKUP_STORAGE_KEYS) {
     const value = backup.data[key];
     if (value === undefined) {
       window.localStorage.removeItem(key);
