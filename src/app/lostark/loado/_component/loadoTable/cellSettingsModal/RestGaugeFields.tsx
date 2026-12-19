@@ -6,7 +6,7 @@ import ButtonGroup from '@/components/common/buttonGroup/ButtonGroup';
 import TextInput from '@/components/common/form/TextInput';
 import FormRow from '@/components/taskTable/FormRow';
 
-type TNumericField = 'restGauge' | 'restGaugeSkipThreshold';
+type TNumericField = 'restGauge' | 'restGaugeUnavailableThreshold';
 
 export default function RestGaugeFields(props: {
   cell: TTaskTableCellValueRestGauge;
@@ -29,6 +29,7 @@ export default function RestGaugeFields(props: {
           options={[
             { value: 'unchecked', label: '미체크' },
             { value: 'checked', label: '체크' },
+            { value: 'skip', label: '수동 스킵' },
           ]}
           value={cell.checkboxState}
           onChange={(checkboxState) => onChange({ ...cell, checkboxState })}
@@ -45,8 +46,8 @@ export default function RestGaugeFields(props: {
 
       <FormRow label="임계값">
         <TextInput
-          value={String(cell.restGaugeSkipThreshold)}
-          onChange={handleNumericChange('restGaugeSkipThreshold')}
+          value={String(cell.restGaugeUnavailableThreshold)}
+          onChange={handleNumericChange('restGaugeUnavailableThreshold')}
           placeholder="0"
         />
       </FormRow>

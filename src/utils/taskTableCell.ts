@@ -46,7 +46,7 @@ export function createEmptyCell(
         checkboxState: 'unchecked',
         checkboxLabel: '',
         restGauge: 0,
-        restGaugeSkipThreshold: 0,
+        restGaugeUnavailableThreshold: 0,
       };
     case 'weekdayContent':
       return {
@@ -78,7 +78,7 @@ export function changeCellRole(
     resetPeriod: cell.resetPeriod,
   };
   const checkboxState: TTaskTableCheckboxState =
-    cell.role === 'text' ? 'unchecked' : cell.checkboxState;
+    cell.role !== 'text' && cell.checkboxState === 'checked' ? 'checked' : 'unchecked';
   const checkboxLabel = cell.role === 'text' ? '' : cell.checkboxLabel;
 
   switch (newRole) {
@@ -91,7 +91,7 @@ export function changeCellRole(
         checkboxState,
         checkboxLabel,
         restGauge: 0,
-        restGaugeSkipThreshold: 0,
+        restGaugeUnavailableThreshold: 0,
       };
     case 'weekdayContent':
       return {

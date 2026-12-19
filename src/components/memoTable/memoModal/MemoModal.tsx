@@ -29,16 +29,15 @@ export default function MemoModal(props: {
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
 
   const isEditMode = editingData !== undefined;
-  const isSaveDisabled = content.trim() === '';
+  const trimmedTitle = title.trim();
+  const isSaveDisabled = trimmedTitle === '' && content.trim() === '';
 
   function handleSave() {
     if (isSaveDisabled) return;
-    const trimmedTitle = title.trim();
-    const trimmedContent = content.trim();
     onSubmit({
       id: editingData?.id ?? uuidv4(),
       title: trimmedTitle || undefined,
-      content: trimmedContent,
+      content,
     });
   }
 
@@ -62,7 +61,7 @@ export default function MemoModal(props: {
             autoFocus
             isCursorAtEndOnAutoFocus
             rows={8}
-            placeholder="메모를 입력하세요"
+            placeholder="내용을 입력하세요 (선택)"
             value={content}
             onChange={setContent}
           />

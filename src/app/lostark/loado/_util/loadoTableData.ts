@@ -15,9 +15,32 @@ const EMPTY_DATA: TTaskTableData = {
   cells: {},
 };
 
+function migrateRestGaugeCells(data: TTaskTableData): void {
+  for (const row of Object.values(data.cells)) {
+    for (const [columnId, cell] of Object.entries(row)) {
+      if (cell.role !== 'restGauge') continue;
+
+      const { restGaugeSkipThreshold, ...current } = cell as typeof cell & {
+        restGaugeSkipThreshold?: number;
+      };
+      const storedState: string = current.checkboxState;
+      row[columnId] = {
+        ...current,
+        checkboxState:
+          storedState === 'skipped' || storedState === 'manualSkip'
+            ? 'skip'
+            : current.checkboxState,
+        restGaugeUnavailableThreshold:
+          current.restGaugeUnavailableThreshold ?? restGaugeSkipThreshold ?? 0,
+      };
+    }
+  }
+}
+
 // Storage I/O
 export function getLoadoTableData(): TTaskTableData {
   const base = storage.local.get<TTaskTableData>(StorageKey.LOADO_TABLE, EMPTY_DATA);
+  migrateRestGaugeCells(base);
   return syncCells(base, SYNC_OPTIONS);
 }
 

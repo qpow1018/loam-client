@@ -18,7 +18,8 @@ export default function MapleContentCell(props: {
   const { cell, onChange } = props;
 
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const isSkipped = cell.role === 'weekdayContent' && !isWeekdayActive(cell.weekdays, CYCLE_POLICY);
+  const isUnavailable =
+    cell.role === 'weekdayContent' && !isWeekdayActive(cell.weekdays, CYCLE_POLICY);
 
   function handleChange(next: TTaskTableCellValue) {
     onChange(commitCellWrite(next, CYCLE_POLICY));
@@ -33,7 +34,7 @@ export default function MapleContentCell(props: {
     <>
       <ContentCell
         cell={cell}
-        isSkipped={isSkipped}
+        isUnavailable={isUnavailable}
         onChange={handleChange}
         onEdit={() => setIsModalOpen(true)}
       />
