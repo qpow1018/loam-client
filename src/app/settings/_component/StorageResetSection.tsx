@@ -13,28 +13,9 @@ import Confirm from '@/components/common/modal/Confirm';
 import SettingsField from '@/app/settings/_component/SettingsField';
 import SettingsSection from '@/app/settings/_component/SettingsSection';
 
-const RESET_GROUPS: Array<{
-  label: string;
-  description: string;
-  partial: TResetTarget[];
-  all: TResetTarget;
-}> = [
-  {
-    label: '로스트아크',
-    description: 'Loado 할일과 메모 데이터를 삭제합니다.',
-    partial: ['loado', 'loadoMemo'],
-    all: 'lostark',
-  },
-  {
-    label: '메이플스토리',
-    description: 'Mapledo 할일과 메모 데이터를 삭제합니다.',
-    partial: ['mapledo', 'mapledoMemo'],
-    all: 'maplestory',
-  },
-];
+const PARTIAL_RESET_TARGETS = ['loado', 'loadoMemo'] as const;
 
 export default function StorageResetSection() {
-
   const [resetStatus, setResetStatus] = useState<string>();
   const [pendingResetTarget, setPendingResetTarget] = useState<TResetTarget | null>(null);
 
@@ -55,29 +36,27 @@ export default function StorageResetSection() {
         description="선택한 저장 데이터를 삭제합니다. 전체 초기화도 백업 파일 자체는 삭제하지 않습니다."
         status={resetStatus}
       >
-        {RESET_GROUPS.map((group) => (
-          <SettingsField key={group.all} label={group.label} value={group.description}>
-            {group.partial.map((target) => (
-              <Button
-                key={target}
-                color="gray"
-                fill="outline"
-                size="small"
-                onClick={() => setPendingResetTarget(target)}
-              >
-                {RESET_TARGETS[target].actionLabel}
-              </Button>
-            ))}
+        <SettingsField label="로스트아크" value="Loado 할일과 메모 데이터를 삭제합니다.">
+          {PARTIAL_RESET_TARGETS.map((target) => (
             <Button
-              color="rose"
-              fill="solid"
+              key={target}
+              color="gray"
+              fill="outline"
               size="small"
-              onClick={() => setPendingResetTarget(group.all)}
+              onClick={() => setPendingResetTarget(target)}
             >
-              전체 초기화
+              {RESET_TARGETS[target].actionLabel}
             </Button>
-          </SettingsField>
-        ))}
+          ))}
+          <Button
+            color="rose"
+            fill="solid"
+            size="small"
+            onClick={() => setPendingResetTarget('lostark')}
+          >
+            전체 초기화
+          </Button>
+        </SettingsField>
       </SettingsSection>
 
       <Confirm

@@ -6,7 +6,7 @@ const EMPTY_DATA: TMemoData = {
   memos: [],
 };
 
-export type TMemoStorageKey = typeof StorageKey.LOADO_MEMOS | typeof StorageKey.MAPLEDO_MEMOS;
+export type TMemoStorageKey = typeof StorageKey.LOADO_MEMOS;
 
 export function getMemoData(storageKey: TMemoStorageKey): TMemoData {
   return storage.local.get<TMemoData>(storageKey, EMPTY_DATA);
