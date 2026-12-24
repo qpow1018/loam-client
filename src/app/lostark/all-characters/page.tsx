@@ -1,10 +1,10 @@
 import AllCharactersClient from './AllCharactersClient';
-import LostarkHeader from '@/components/lostark/header/LostarkHeader';
+import Header from '@/components/header/Header';
 
 export default function AllCharactersPage() {
   return (
     <>
-      <LostarkHeader />
+      <Header />
       <AllCharactersClient />
     </>
   );

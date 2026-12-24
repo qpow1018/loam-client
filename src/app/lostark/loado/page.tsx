@@ -1,10 +1,10 @@
 import LoadoClient from './LoadoClient';
-import LostarkHeader from '@/components/lostark/header/LostarkHeader';
+import Header from '@/components/header/Header';
 
 export default function LoadoPage() {
   return (
     <>
-      <LostarkHeader />
+      <Header />
       <LoadoClient />
     </>
   );

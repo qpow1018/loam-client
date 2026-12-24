@@ -1,6 +1,6 @@
 import type { TLostarkLegendaryAvatar } from '@/api/lostark/type';
 
-import ItemSlot from '@/components/lostark/itemSlot/ItemSlot';
+import ItemSlot from '@/app/lostark/my-characters/_component/characterDetail/itemSlot/ItemSlot';
 
 import DetailPanel from './DetailPanel';
 

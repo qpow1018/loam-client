@@ -3,24 +3,27 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-import CloudBackupReminder from '@/components/common/header/CloudBackupReminder';
+import CloudBackupReminder from '@/components/header/CloudBackupReminder';
 
 import styles from './header.module.scss';
 
-export type THeaderMenu = {
+type THeaderMenu = {
   name: string;
   link: string;
 };
 
-type THeaderProps = {
-  homeLink: string;
-  primaryMenus: THeaderMenu[];
-  settingsMenu: THeaderMenu;
-  backupReminderLink?: string;
-};
+const PRIMARY_MENUS: THeaderMenu[] = [
+  { name: '할일', link: '/lostark/loado' },
+  { name: '메인캐릭터', link: '/lostark/my-characters' },
+  { name: '전체캐릭터', link: '/lostark/all-characters' },
+  { name: '클리어 골드', link: '/lostark/clear-gold' },
+  { name: '재련 최적화', link: '/lostark/refining' },
+];
 
-export default function Header(props: THeaderProps) {
-  const { homeLink, primaryMenus, settingsMenu, backupReminderLink } = props;
+const SETTINGS_MENU: THeaderMenu = { name: '설정', link: '/settings' };
+
+export default function Header(props: { isBackupReminderVisible?: boolean }) {
+  const { isBackupReminderVisible = true } = props;
   const pathname = usePathname();
 
   function renderMenu(menu: THeaderMenu) {
@@ -41,22 +44,20 @@ export default function Header(props: THeaderProps) {
 
   return (
     <header className={styles['header']}>
-      <Link href={homeLink} className={styles['logo']} aria-label="LoaM 홈">
+      <Link href="/lostark/loado" className={styles['logo']} aria-label="LoaM 홈">
         LoaM
       </Link>
 
       <nav className={styles['primary-navigation']} aria-label="주요 메뉴">
-        {primaryMenus.map(renderMenu)}
+        {PRIMARY_MENUS.map(renderMenu)}
 
         <div className={styles['backup-reminder-slot']}>
-          {backupReminderLink !== undefined && (
-            <CloudBackupReminder settingsLink={backupReminderLink} />
-          )}
+          {isBackupReminderVisible && <CloudBackupReminder settingsLink="/settings#backup" />}
         </div>
       </nav>
 
       <nav className={styles['utility-navigation']} aria-label="보조 메뉴">
-        {renderMenu(settingsMenu)}
+        {renderMenu(SETTINGS_MENU)}
       </nav>
     </header>
   );

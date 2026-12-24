@@ -1,7 +1,7 @@
 import type { TLostarkEngraving } from '@/api/lostark/type';
-import { engravingIconUrlByName } from '@/define/lostark/engravingIcons';
+import { engravingIconUrlByName } from '@/define/lostark';
 
-import { ItemTooltip, ItemTooltipTrigger } from '@/components/lostark/itemTooltip/ItemTooltip';
+import { ItemTooltip, ItemTooltipTrigger } from '@/app/lostark/my-characters/_component/characterDetail/itemTooltip/ItemTooltip';
 import DetailPanel from '@/app/lostark/my-characters/_component/characterDetail/DetailPanel';
 
 import EngravingTooltip from './EngravingTooltip';

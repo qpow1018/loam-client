@@ -1,10 +1,10 @@
 import RefiningClient from '@/app/lostark/refining/RefiningClient';
-import LostarkHeader from '@/components/lostark/header/LostarkHeader';
+import Header from '@/components/header/Header';
 
 export default function RefiningPage() {
   return (
     <>
-      <LostarkHeader />
+      <Header />
       <RefiningClient />
     </>
   );

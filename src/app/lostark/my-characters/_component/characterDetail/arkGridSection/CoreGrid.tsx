@@ -1,7 +1,7 @@
 import type { TLostarkArkGrid } from '@/api/lostark/type';
 
-import { ItemTooltip, ItemTooltipTrigger } from '@/components/lostark/itemTooltip/ItemTooltip';
-import ItemSlot from '@/components/lostark/itemSlot/ItemSlot';
+import { ItemTooltip, ItemTooltipTrigger } from '@/app/lostark/my-characters/_component/characterDetail/itemTooltip/ItemTooltip';
+import ItemSlot from '@/app/lostark/my-characters/_component/characterDetail/itemSlot/ItemSlot';
 
 import ArkGridCoreTooltip from './ArkGridCoreTooltip';
 
