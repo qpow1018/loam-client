@@ -12,6 +12,12 @@ type TSyncCellsOptions = {
   cyclePolicy: TTaskTableCyclePolicy;
 };
 
+const DEFAULT_END_CONTENT_SETTINGS = {
+  raidMode: 'party',
+  difficulty: 'normal',
+  isGoldRewardEnabled: true,
+} as const;
+
 export function commitCellWrite<T extends TTaskTableCellValue>(
   updated: T,
   cyclePolicy: TTaskTableCyclePolicy,
@@ -35,6 +41,14 @@ export function createEmptyCell(
   switch (row.role) {
     case 'text':
       return { ...base, role: 'text', text: '' };
+    case 'endContent':
+      return {
+        ...base,
+        ...DEFAULT_END_CONTENT_SETTINGS,
+        role: 'endContent',
+        checkboxState: 'unchecked',
+        checkboxLabel: '',
+      };
     case 'weekdayContent':
       return {
         ...base,
@@ -71,6 +85,14 @@ export function changeCellRole(
   switch (newRole) {
     case 'text':
       return { ...base, role: 'text', text: '' };
+    case 'endContent':
+      return {
+        ...base,
+        ...DEFAULT_END_CONTENT_SETTINGS,
+        role: 'endContent',
+        checkboxState,
+        checkboxLabel,
+      };
     case 'weekdayContent':
       return {
         ...base,
@@ -134,6 +156,7 @@ export function syncCells(
 function syncCell(cell: TTaskTableCellValue, currentCycleKey: string): TTaskTableCellValue {
   switch (cell.role) {
     case 'checkbox':
+    case 'endContent':
     case 'weekdayContent':
       return {
         ...cell,

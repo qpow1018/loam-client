@@ -12,6 +12,7 @@ import Tabs from '@/components/common/tabs/Tabs';
 import Button from '@/components/common/button/Button';
 import FormRow from '@/app/lostark/loado/_component/loadoTable/FormRow';
 import CheckboxFields from './CheckboxFields';
+import EndContentFields from './EndContentFields';
 import TextFields from './TextFields';
 import WeekdayContentFields from './WeekdayContentFields';
 
@@ -32,6 +33,7 @@ export default function CellSettingsModal(props: {
       case 'text':
         return { ...cell, text: cell.text.trim() };
       case 'checkbox':
+      case 'endContent':
       case 'weekdayContent':
         return { ...cell, checkboxLabel: cell.checkboxLabel.trim() };
     }
@@ -66,6 +68,10 @@ export default function CellSettingsModal(props: {
 
         {tempCellValue.role === 'text' && (
           <TextFields cell={tempCellValue} onChange={setTempCellValue} />
+        )}
+
+        {tempCellValue.role === 'endContent' && (
+          <EndContentFields cell={tempCellValue} onChange={setTempCellValue} />
         )}
 
         {tempCellValue.role === 'weekdayContent' && (

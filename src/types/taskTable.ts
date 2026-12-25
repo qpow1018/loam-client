@@ -6,7 +6,10 @@ export type TTaskTableCyclePolicy = {
   weeklyResetDay: number;
 };
 
-export type TTaskTableCellRole = 'checkbox' | 'text' | 'weekdayContent';
+export type TTaskTableCellRole = 'checkbox' | 'text' | 'endContent' | 'weekdayContent';
+
+export type TEndContentRaidMode = 'party' | 'companion';
+export type TEndContentDifficulty = 'normal' | 'hard' | 'master' | 'nightmare';
 
 export type TTaskTableCheckboxState = 'checked' | 'unchecked';
 
@@ -38,6 +41,7 @@ export type TTaskTableDataRow = {
 export type TTaskTableCellValue =
   | TTaskTableCellValueCheckbox
   | TTaskTableCellValueText
+  | TTaskTableCellValueEndContent
   | TTaskTableCellValueWeekdayContent;
 
 export type TTaskTableCellValueCheckbox = {
@@ -55,6 +59,13 @@ export type TTaskTableCellValueText = {
   lastAccumulatedCycleKey: string;
   resetPeriod: TTaskTableResetPeriod;
   text: string;
+};
+
+export type TTaskTableCellValueEndContent = Omit<TTaskTableCellValueCheckbox, 'role'> & {
+  role: 'endContent';
+  raidMode: TEndContentRaidMode;
+  difficulty: TEndContentDifficulty;
+  isGoldRewardEnabled: boolean;
 };
 
 export type TTaskTableCellValueWeekdayContent = {

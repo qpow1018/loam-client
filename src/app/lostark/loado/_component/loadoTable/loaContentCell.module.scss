@@ -12,6 +12,100 @@
   color: $text-primary;
   cursor: pointer;
 
+  &.is-end-content {
+    min-height: 76px;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 8px;
+
+    > svg {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  .end-content-info {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 18px;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+
+    .raid-chip {
+      display: flex;
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid $border-soft;
+      border-radius: $border-radius;
+      background: $bg-dark;
+    }
+
+    .raid-mode {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 52px;
+      gap: 4px;
+      padding: 5px 4px;
+      border-right: 1px solid $border-soft;
+      color: $text-secondary;
+      font-size: 11px;
+      white-space: nowrap;
+
+      svg {
+        width: 13px;
+        height: 13px;
+        flex-shrink: 0;
+      }
+    }
+
+    .difficulty {
+      flex: 1;
+      padding: 5px 4px;
+      color: $text-secondary;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+
+      &.difficulty-normal {
+        background: $bg-light;
+      }
+      &.difficulty-hard {
+        color: $azure-light;
+        background: $azure-tint;
+      }
+      &.difficulty-master {
+        color: $mint-light;
+        background: $mint-tint;
+      }
+      &.difficulty-nightmare {
+        color: $rose-light;
+        background: $rose-tint;
+      }
+    }
+
+    .gold-indicator {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      color: $loa-gold;
+
+      svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      &.is-disabled {
+        color: $text-muted;
+      }
+    }
+  }
+
   .text {
     @include line-clamp(2);
     font-size: 11px;
