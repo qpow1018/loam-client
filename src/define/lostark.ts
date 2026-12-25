@@ -16,6 +16,7 @@ export const classImageUrlByName: Record<string, string> = {
   호크아이: 'https://cdn-lostark.game.onstove.com/2018/obt/assets/images/common/thumb/hawk_eye_m.png',
   스카우터: 'https://cdn-lostark.game.onstove.com/2018/obt/assets/images/common/thumb/scouter_m.png',
   건슬링어: 'https://cdn-lostark.game.onstove.com/2018/obt/assets/images/common/thumb/devil_hunter_female_m.png',
+  트레이서: 'https://cdn-lostark.game.onstove.com/2018/obt/assets/images/common/thumb/hawk_eye_female_m.png',
   아르카나: 'https://cdn-lostark.game.onstove.com/2018/obt/assets/images/common/thumb/arcana_m.png',
   서머너: 'https://cdn-lostark.game.onstove.com/2018/obt/assets/images/common/thumb/summoner_m.png',
   바드: 'https://cdn-lostark.game.onstove.com/2018/obt/assets/images/common/thumb/bard_m.png',
@@ -28,6 +29,7 @@ export const classImageUrlByName: Record<string, string> = {
   기상술사: 'https://cdn-lostark.game.onstove.com/2018/obt/assets/images/common/thumb/weather_artist_m.png',
   환수사: 'https://cdn-lostark.game.onstove.com/2018/obt/assets/images/common/thumb/alchemist_m.png',
   가디언나이트: 'https://cdn-lostark.game.onstove.com/2018/obt/assets/images/common/thumb/dragon_knight_m.png',
+  차원술사: 'https://cdn-lostark.game.onstove.com/2018/obt/assets/images/common/thumb/dimension_master_m.png',
 };
 
 export const engravingIconUrlByName: Record<string, string> = {
