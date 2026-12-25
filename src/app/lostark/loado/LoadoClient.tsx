@@ -3,7 +3,7 @@
 import { StorageKey } from '@/utils/storage';
 
 import LoadoTable from './_component/loadoTable/LoadoTable';
-import MemoTable from '@/components/memoTable/MemoTable';
+import MemoTable from '@/app/lostark/loado/_component/memoTable/MemoTable';
 
 import styles from './loadoClient.module.scss';
 
