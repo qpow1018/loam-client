@@ -26,7 +26,7 @@ import { syncRestGauge } from '@/app/lostark/loado/_util/restGauge';
 import { getLoadoTableData, saveLoadoTableData } from '@/app/lostark/loado/_util/loadoTableData';
 
 import DraggableList from '@/components/common/draggableList/DraggableList';
-import RowDivider from '@/components/taskTable/RowDivider';
+import RowDivider from '@/app/lostark/loado/_component/loadoTable/RowDivider';
 import LoaCornerCell from './LoaCornerCell';
 import LoaHeaderCell from './LoaHeaderCell';
 import LoaRowLabelCell from './LoaRowLabelCell';

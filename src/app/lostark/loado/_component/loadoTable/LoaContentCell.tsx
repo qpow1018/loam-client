@@ -7,8 +7,25 @@ import { TASK_TABLE_CYCLE_POLICIES } from '@/define/taskTable';
 import { commitCellWrite } from '@/utils/taskTableCell';
 import { isWeekdayActive } from '@/utils/taskTableCycle';
 
-import ContentCell from '@/components/taskTable/ContentCell';
+import TextEditModal from './textEditModal/TextEditModal';
 import CellSettingsModal from './cellSettingsModal/CellSettingsModal';
+
+import styles from './loaContentCell.module.scss';
+
+import {
+  MdCheckBox,
+  MdCheckBoxOutlineBlank,
+  MdIndeterminateCheckBox,
+  MdPause,
+} from 'react-icons/md';
+
+type TDisplayState = 'checked' | 'unchecked' | 'unavailable' | 'skip' | null;
+
+const REST_GAUGE_NEXT_STATE = {
+  unchecked: 'checked',
+  checked: 'skip',
+  skip: 'unchecked',
+} as const;
 
 const CYCLE_POLICY = TASK_TABLE_CYCLE_POLICIES.lostark;
 
@@ -18,6 +35,7 @@ export default function LoaContentCell(props: {
 }) {
   const { cell, onChange } = props;
 
+  const [isTextEditModalOpen, setIsTextEditModalOpen] = useState(false);
   const [isCellSettingsModalOpen, setIsCellSettingsModalOpen] = useState(false);
 
   const isInactiveWeekday =
@@ -32,6 +50,10 @@ export default function LoaContentCell(props: {
         }`
       : undefined;
 
+  const displayedState: TDisplayState =
+    cell.role === 'text' ? null : isUnavailable ? 'unavailable' : cell.checkboxState;
+  const displayedText = cell.role === 'text' ? cell.text : cell.checkboxLabel;
+
   function handleChange(next: TTaskTableCellValue) {
     onChange(commitCellWrite(next, CYCLE_POLICY));
   }
@@ -41,15 +63,57 @@ export default function LoaContentCell(props: {
     setIsCellSettingsModalOpen(false);
   }
 
+  function handleClick() {
+    if (cell.role === 'text') {
+      setIsTextEditModalOpen(true);
+      return;
+    }
+    if (isUnavailable) return;
+
+    if (cell.role === 'restGauge') {
+      handleChange({ ...cell, checkboxState: REST_GAUGE_NEXT_STATE[cell.checkboxState] });
+      return;
+    }
+
+    handleChange({
+      ...cell,
+      checkboxState: cell.checkboxState === 'checked' ? 'unchecked' : 'checked',
+    });
+  }
+
+  function handleSaveText(next: string) {
+    if (cell.role !== 'text') return;
+    handleChange({ ...cell, text: next });
+    setIsTextEditModalOpen(false);
+  }
+
+  function handleContextMenu(e: React.MouseEvent) {
+    e.preventDefault();
+    setIsCellSettingsModalOpen(true);
+  }
+
   return (
     <>
-      <ContentCell
-        cell={cell}
-        isUnavailable={isUnavailable}
-        tooltip={tooltip}
-        onChange={handleChange}
-        onEdit={() => setIsCellSettingsModalOpen(true)}
-      />
+      <div
+        className={styles['content-cell']}
+        onClick={handleClick}
+        onContextMenu={handleContextMenu}
+      >
+        {renderStateIcon(displayedState)}
+
+        {displayedText && <span className={styles['text']}>{displayedText}</span>}
+
+        {tooltip && <span className={styles['tooltip']}>{tooltip}</span>}
+      </div>
+
+      {isTextEditModalOpen && cell.role === 'text' && (
+        <TextEditModal
+          isOpen={isTextEditModalOpen}
+          onClose={() => setIsTextEditModalOpen(false)}
+          initialText={cell.text}
+          onSubmit={handleSaveText}
+        />
+      )}
 
       {isCellSettingsModalOpen && (
         <CellSettingsModal
@@ -61,4 +125,19 @@ export default function LoaContentCell(props: {
       )}
     </>
   );
+}
+
+function renderStateIcon(state: TDisplayState) {
+  switch (state) {
+    case 'checked':
+      return <MdCheckBox size={18} />;
+    case 'unchecked':
+      return <MdCheckBoxOutlineBlank size={18} />;
+    case 'unavailable':
+      return <MdPause size={18} />;
+    case 'skip':
+      return <MdIndeterminateCheckBox size={18} aria-label="수동 스킵" />;
+    case null:
+      return null;
+  }
 }

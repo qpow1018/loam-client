@@ -5,7 +5,6 @@ import { useState } from 'react';
 import type { TTaskTableColumn } from '@/types/taskTable';
 
 import type { TDragHandleProps } from '@/components/common/draggableList/DraggableList';
-import HeaderCell from '@/components/taskTable/HeaderCell';
 import CharacterModal from './characterModal/CharacterModal';
 
 import styles from './loaHeaderCell.module.scss';
@@ -30,9 +29,14 @@ export default function LoaHeaderCell(props: {
     onDelete();
   }
 
+  function handleContextMenu(e: React.MouseEvent) {
+    e.preventDefault();
+    setIsModalOpen(true);
+  }
+
   return (
     <>
-      <HeaderCell dragHandleProps={dragHandleProps} onEdit={() => setIsModalOpen(true)}>
+      <div {...dragHandleProps} className={styles['header-cell']} onContextMenu={handleContextMenu}>
         <div className={styles['character-info']}>
           {column.imageUrl && (
             <div className={styles['icon-box']}>
@@ -41,7 +45,7 @@ export default function LoaHeaderCell(props: {
           )}
           <span className={styles['nickname']}>{column.name}</span>
         </div>
-      </HeaderCell>
+      </div>
 
       {isModalOpen && (
         <CharacterModal

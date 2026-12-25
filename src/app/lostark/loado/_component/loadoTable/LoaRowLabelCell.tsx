@@ -5,8 +5,9 @@ import { useState } from 'react';
 import type { TTaskTableDataRow } from '@/types/taskTable';
 
 import type { TDragHandleProps } from '@/components/common/draggableList/DraggableList';
-import RowLabelCell from '@/components/taskTable/RowLabelCell';
 import TaskModal from './taskModal/TaskModal';
+
+import styles from './loaRowLabelCell.module.scss';
 
 export default function LoaRowLabelCell(props: {
   dragHandleProps: TDragHandleProps;
@@ -28,13 +29,21 @@ export default function LoaRowLabelCell(props: {
     onDelete();
   }
 
+  function handleContextMenu(e: React.MouseEvent) {
+    e.preventDefault();
+    setIsTaskModalOpen(true);
+  }
+
   return (
     <>
-      <RowLabelCell
-        dragHandleProps={dragHandleProps}
-        row={row}
-        onEdit={() => setIsTaskModalOpen(true)}
-      />
+      <div
+        {...dragHandleProps}
+        className={styles['row-label-cell']}
+        onContextMenu={handleContextMenu}
+      >
+        <div className={styles['icon-box']}>{row.iconUrl && <img src={row.iconUrl} alt="" />}</div>
+        {row.name}
+      </div>
 
       {isTaskModalOpen && (
         <TaskModal

@@ -4,7 +4,12 @@ import { useState } from 'react';
 
 import type { TTaskTableColumn, TTaskTableDataRow } from '@/types/taskTable';
 
-import CornerCell from '@/components/taskTable/CornerCell';
+import IconButton from '@/components/common/button/IconButton';
+import DropdownMenu from '@/components/common/dropdownMenu/DropdownMenu';
+
+import styles from './loaCornerCell.module.scss';
+
+import { MdAdd } from 'react-icons/md';
 import CharacterModal from './characterModal/CharacterModal';
 import TaskModal from './taskModal/TaskModal';
 
@@ -30,13 +35,20 @@ export default function LoaCornerCell(props: {
 
   return (
     <>
-      <CornerCell
-        items={[
-          { label: '캐릭터 추가', onClick: () => setIsCharacterModalOpen(true) },
-          { label: '할일 추가', onClick: () => setIsTaskModalOpen(true) },
-          { label: '할일 구분선 추가', onClick: onAddDivider },
-        ]}
-      />
+      <div className={styles['corner-cell']}>
+        <DropdownMenu
+          trigger={({ toggle }) => (
+            <IconButton size="small" aria-label="항목 추가" onClick={toggle}>
+              <MdAdd />
+            </IconButton>
+          )}
+          items={[
+            { label: '캐릭터 추가', onClick: () => setIsCharacterModalOpen(true) },
+            { label: '할일 추가', onClick: () => setIsTaskModalOpen(true) },
+            { label: '할일 구분선 추가', onClick: onAddDivider },
+          ]}
+        />
+      </div>
 
       {isCharacterModalOpen && (
         <CharacterModal
