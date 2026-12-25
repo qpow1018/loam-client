@@ -60,3 +60,21 @@ export type TLevelGoldRow = {
 export type TCreateLevelGoldRowsOptions = {
   includeNonPreferred?: boolean;
 };
+
+export type TClearGoldMode = 'party' | 'companion';
+
+export type TClearGoldRewardDifficulty = {
+  id: string;
+  name: string;
+  mode: TClearGoldMode;
+  minCombatPower: number;
+  gates: readonly (TClearGoldGate & { extraRewardCost: number })[];
+};
+
+export type TClearGoldRewardContent = {
+  id: string;
+  name: string;
+  category: string;
+  equipmentReward: string;
+  difficulties: readonly TClearGoldRewardDifficulty[];
+};

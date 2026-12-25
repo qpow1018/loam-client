@@ -1,10 +1,7 @@
 import { assert, it as test } from 'vitest';
 
 import { CLEAR_GOLD_CATEGORIES } from '@/app/lostark/clear-gold/_define/clearGoldContents';
-import type {
-  TClearGoldCategory,
-  TClearGoldGate,
-} from '@/app/lostark/clear-gold/_type/clearGold';
+import type { TClearGoldCategory, TClearGoldGate } from '@/app/lostark/clear-gold/_type/clearGold';
 import {
   calculateClearGoldSummary,
   calculateLevelGoldRaidSummary,
@@ -47,7 +44,7 @@ test('creates level gold rows from actual raid entry levels between 1700 and 178
   );
 });
 
-test('selects the highest three raids by total gold for each entry level', () => {
+test('selects available raids by total gold for each entry level', () => {
   const rows = createLevelGoldRows(CLEAR_GOLD_CATEGORIES, {
     includeNonPreferred: true,
   });
@@ -57,14 +54,14 @@ test('selects the highest three raids by total gold for each entry level', () =>
     throw new Error('Level 1740 row was not created.');
   }
 
-  assert.equal(level1740.withBound.totalGold, 142_000);
+  assert.equal(level1740.withBound.totalGold, 94_000);
   assert.deepEqual(
     level1740.withBound.raids.map((raid) => raid.difficultyId),
-    ['shadow-serka-nightmare', 'kazeroth-finale-hard', 'horizon-cathedral-stage-2'],
+    ['shadow-serka-nightmare', 'horizon-cathedral-stage-2'],
   );
 });
 
-test('selects the highest three raids by tradable gold when bound gold is excluded', () => {
+test('selects available raids by tradable gold when bound gold is excluded', () => {
   const rows = createLevelGoldRows(CLEAR_GOLD_CATEGORIES, {
     includeNonPreferred: true,
   });
@@ -74,10 +71,10 @@ test('selects the highest three raids by tradable gold when bound gold is exclud
     throw new Error('Level 1740 row was not created.');
   }
 
-  assert.equal(level1740.withoutBound.totalGold, 140_000);
+  assert.equal(level1740.withoutBound.totalGold, 54_000);
   assert.deepEqual(
     level1740.withoutBound.raids.map((raid) => raid.difficultyId),
-    ['shadow-serka-nightmare', 'kazeroth-finale-hard', 'kazeroth-act-4-hard'],
+    ['shadow-serka-nightmare', 'horizon-cathedral-stage-2'],
   );
 });
 
@@ -88,15 +85,15 @@ test('keeps the actual total reward for raids selected by tradable gold', () => 
     throw new Error('Level 1720 row was not created.');
   }
 
-  assert.equal(level1720.withoutBound.totalGold, 70_000);
+  assert.equal(level1720.withoutBound.totalGold, 16_000);
   assert.deepEqual(calculateLevelGoldRaidSummary(level1720.withoutBound.raids), {
-    tradableGold: 70_000,
-    boundGold: 32_000,
-    totalGold: 102_000,
+    tradableGold: 16_000,
+    boundGold: 56_000,
+    totalGold: 72_000,
   });
 });
 
-test('excludes defined raids and includes non-preferred raids only on request', () => {
+test('includes non-preferred raids only on request', () => {
   const rows = createLevelGoldRows(CLEAR_GOLD_CATEGORIES, {
     includeNonPreferred: true,
   });
@@ -108,10 +105,10 @@ test('excludes defined raids and includes non-preferred raids only on request', 
     throw new Error('Level 1780 row was not created.');
   }
 
-  assert.equal(defaultLevel1780.withBound.totalGold, 160_000);
+  assert.equal(defaultLevel1780.withBound.totalGold, 156_000);
   assert.deepEqual(
     defaultLevel1780.withBound.raids.map((raid) => raid.difficultyId),
-    ['shadow-belgardin-hard', 'horizon-cathedral-stage-3', 'kazeroth-finale-hard'],
+    ['shadow-belgardin-hard', 'horizon-cathedral-stage-3', 'shadow-serka-hard'],
   );
   assert.equal(level1780.withBound.totalGold, 179_000);
   assert.deepEqual(
@@ -121,8 +118,9 @@ test('excludes defined raids and includes non-preferred raids only on request', 
 });
 
 test('assigns the intended tones to horizon cathedral stages', () => {
-  const cathedral = CLEAR_GOLD_CATEGORIES.find((category) => category.id === 'abyss-dungeon')
-    ?.contents.find((content) => content.id === 'horizon-cathedral');
+  const cathedral = CLEAR_GOLD_CATEGORIES.find(
+    (category) => category.id === 'abyss-dungeon',
+  )?.contents.find((content) => content.id === 'horizon-cathedral');
 
   assert.deepEqual(
     cathedral?.difficulties.map(({ name, tone }) => ({ name, tone })),
@@ -174,25 +172,6 @@ abyss-dungeon|어비스 던전
   horizon-cathedral|지평의 성당
     horizon-cathedral-stage-3|3단계|1750|2026.06.24|1관문:0:20000,2관문:0:30000
     horizon-cathedral-stage-2|2단계|1720|2026.06.24|1관문:0:16000,2관문:0:24000
-    horizon-cathedral-stage-1|1단계|1700|2026.06.24|1관문:0:13500,2관문:0:16500
-kazeroth-raid|카제로스 레이드
-  kazeroth-finale|종막: 최후의 날
-    kazeroth-finale-hard|하드|1730|2026.06.24|1관문:16000:0,2관문:32000:0
-    kazeroth-finale-normal|노말|1710|2026.06.24|1관문:5500:5500,2관문:10500:10500
-  kazeroth-act-4|4막: 파멸의 성채
-    kazeroth-act-4-hard|하드|1720|2026.06.24|1관문:13500:0,2관문:24500:0
-    kazeroth-act-4-normal|노말|1700|2026.06.24|1관문:5000:5000,2관문:8500:8500
-  kazeroth-act-3|3막: 칠흑, 폭풍의 밤
-    kazeroth-act-3-hard|하드|1700|2026.06.24|1관문:2500:2500,2관문:4000:4000,3관문:7000:7000
-    kazeroth-act-3-normal|노말|1680|2026.06.24|1관문:2000:2000,2관문:3500:3500,3관문:5000:5000
-  kazeroth-act-2|2막: 아브렐슈드
-    kazeroth-act-2-hard|하드|1690|2026.06.24|1관문:3750:3750,2관문:7750:7750
-    kazeroth-act-2-normal|노말|1670|2026.06.24|1관문:2750:2750,2관문:5500:5500
-  kazeroth-act-1|1막: 에기르
-    kazeroth-act-1-hard|하드|1680|2026.06.24|1관문:2750:2750,2관문:6250:6250
-    kazeroth-act-1-normal|노말|1660|2026.06.24|1관문:1750:1750,2관문:4000:4000
-  kazeroth-prologue|서막: 에키드나
-    kazeroth-prologue-hard|하드|1640|2026.06.24|1관문:1100:1100,2관문:2500:2500
-    kazeroth-prologue-normal|노말|1620|2026.06.24|1관문:0:1900,2관문:0:4200`,
+    horizon-cathedral-stage-1|1단계|1700|2026.06.24|1관문:0:13500,2관문:0:16500`,
   );
 });
