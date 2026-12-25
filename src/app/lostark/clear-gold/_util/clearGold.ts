@@ -1,18 +1,14 @@
 import type {
-  TCreateLevelGoldRowsOptions,
-  TClearGoldCategory,
-  TClearGoldContent,
   TClearGoldGate,
   TClearGoldSummary,
-  TLevelGoldRaid,
-  TLevelGoldRaidGroup,
-  TLevelGoldRow,
+  TClearGoldRewardContent,
+  TCombatGoldOptions,
+  TCombatGoldRaid,
+  TCombatGoldRow,
 } from '@/app/lostark/clear-gold/_type/clearGold';
 
 const GOLD_NUMBER_FORMATTER = new Intl.NumberFormat('ko-KR');
-const LEVEL_GOLD_MIN_LEVEL = 1700;
-const LEVEL_GOLD_MAX_LEVEL = 1780;
-const MAX_REWARD_RAID_COUNT = 3;
+const MAX_REWARD_RAID_COUNT = 2;
 
 export function calculateClearGoldSummary(gates: readonly TClearGoldGate[]): TClearGoldSummary {
   const summary = gates.reduce(
@@ -29,109 +25,83 @@ export function calculateClearGoldSummary(gates: readonly TClearGoldGate[]): TCl
   };
 }
 
-export function calculateLevelGoldRaidSummary(raids: readonly TLevelGoldRaid[]): TClearGoldSummary {
-  return raids.reduce(
-    (summary, raid) => ({
-      tradableGold: summary.tradableGold + raid.tradableGold,
-      boundGold: summary.boundGold + raid.boundGold,
-      totalGold: summary.totalGold + raid.totalGold,
-    }),
-    { tradableGold: 0, boundGold: 0, totalGold: 0 },
-  );
-}
-
 export function formatGold(value: number) {
   return GOLD_NUMBER_FORMATTER.format(value);
 }
 
-export function createLevelGoldRows(
-  categories: readonly TClearGoldCategory[],
-  options: TCreateLevelGoldRowsOptions = {},
-): TLevelGoldRow[] {
-  const contents = categories.flatMap<TClearGoldContent>((category) => category.contents);
-  const levels = getLevelGoldEntryLevels(contents);
-  const includeNonPreferred = options.includeNonPreferred ?? false;
-
-  return levels.map((level) => {
-    const withBoundRaids = contents
-      .map((content) => getBestEligibleRaid(content, level, 'totalGold', includeNonPreferred))
-      .filter((raid): raid is TLevelGoldRaid => raid !== undefined);
-    const withoutBoundRaids = contents
-      .map((content) => getBestEligibleRaid(content, level, 'tradableGold', includeNonPreferred))
-      .filter((raid): raid is TLevelGoldRaid => raid !== undefined);
-
-    return {
-      level,
-      withBound: createLevelGoldRaidGroup(withBoundRaids, 'totalGold'),
-      withoutBound: createLevelGoldRaidGroup(withoutBoundRaids, 'tradableGold'),
-    };
-  });
-}
-
-function getLevelGoldEntryLevels(contents: readonly TClearGoldContent[]) {
-  return Array.from(
-    new Set(
-      contents.flatMap((content) =>
-        content.difficulties
-          .map((difficulty) => difficulty.entryItemLevel)
-          .filter((level) => level >= LEVEL_GOLD_MIN_LEVEL && level <= LEVEL_GOLD_MAX_LEVEL),
-      ),
-    ),
-  ).sort((a, b) => b - a);
-}
-
-function getBestEligibleRaid(
-  content: TClearGoldContent,
-  level: number,
-  goldKey: 'totalGold' | 'tradableGold',
-  includeNonPreferred: boolean,
-) {
-  return content.difficulties
-    .filter(
-      (difficulty) =>
-        difficulty.entryItemLevel <= level &&
-        difficulty.levelGoldStatus !== 'excluded' &&
-        (includeNonPreferred || difficulty.levelGoldStatus !== 'non-preferred'),
-    )
-    .map<TLevelGoldRaid>((difficulty) => {
-      const summary = calculateClearGoldSummary(difficulty.gates);
-
-      return {
+export function createCombatGoldRows(
+  contents: readonly TClearGoldRewardContent[],
+  options: TCombatGoldOptions,
+): TCombatGoldRow[] {
+  const candidates = contents.flatMap((content) =>
+    content.difficulties
+      .filter(
+        (difficulty) =>
+          (options.mode === 'all' || difficulty.mode === options.mode) &&
+          (!options.isNightmareExcluded || difficulty.name !== '나이트메어'),
+      )
+      .map<TCombatGoldRaid>((difficulty) => ({
         contentId: content.id,
         contentName: content.name,
         difficultyId: difficulty.id,
         difficultyName: difficulty.name,
-        entryItemLevel: difficulty.entryItemLevel,
-        tradableGold: summary.tradableGold,
-        boundGold: summary.boundGold,
-        totalGold: summary.totalGold,
-      };
-    })
-    .sort(compareLevelGoldRaids(goldKey))[0];
-}
+        mode: difficulty.mode,
+        minCombatPower: difficulty.minCombatPower,
+        ...calculateClearGoldSummary(difficulty.gates),
+      })),
+  );
+  const thresholds = [...new Set(candidates.map((raid) => raid.minCombatPower))].sort(
+    (a, b) => a - b,
+  );
+  const rows: TCombatGoldRow[] = [];
 
-function createLevelGoldRaidGroup(
-  raids: readonly TLevelGoldRaid[],
-  goldKey: 'totalGold' | 'tradableGold',
-): TLevelGoldRaidGroup {
-  const selectedRaids = [...raids]
-    .sort(compareLevelGoldRaids(goldKey))
-    .slice(0, MAX_REWARD_RAID_COUNT);
-
-  return {
-    raids: selectedRaids,
-    totalGold: selectedRaids.reduce((total, raid) => total + raid[goldKey], 0),
-  };
-}
-
-function compareLevelGoldRaids(goldKey: 'totalGold' | 'tradableGold') {
-  return (a: TLevelGoldRaid, b: TLevelGoldRaid) => {
-    const goldDifference = b[goldKey] - a[goldKey];
-
-    if (goldDifference !== 0) {
-      return goldDifference;
+  for (const [index, minCombatPower] of thresholds.entries()) {
+    const eligible = candidates
+      .filter((raid) => raid.minCombatPower <= minCombatPower)
+      .toSorted((a, b) => compareCombatGoldRaids(a, b, options.priority));
+    const bestByContent = new Map<string, TCombatGoldRaid>();
+    for (const raid of eligible) {
+      if (!bestByContent.has(raid.contentId)) bestByContent.set(raid.contentId, raid);
     }
+    const raids = [...bestByContent.values()].slice(0, MAX_REWARD_RAID_COUNT);
+    const maxCombatPower = thresholds[index + 1] === undefined ? null : thresholds[index + 1] - 1;
+    const previous = rows.at(-1);
+    if (previous && haveSameRaids(previous.raids, raids)) {
+      previous.maxCombatPower = maxCombatPower;
+      continue;
+    }
+    const tradableGold = raids.reduce((total, raid) => total + raid.tradableGold, 0);
+    const boundGold = raids.reduce((total, raid) => total + raid.boundGold, 0);
+    rows.push({
+      minCombatPower,
+      maxCombatPower,
+      raids,
+      tradableGold,
+      boundGold,
+      totalGold: tradableGold + boundGold,
+    });
+  }
+  return rows.reverse();
+}
 
-    return b.entryItemLevel - a.entryItemLevel;
-  };
+function compareCombatGoldRaids(
+  a: TCombatGoldRaid,
+  b: TCombatGoldRaid,
+  priority: TCombatGoldOptions['priority'],
+) {
+  const secondary = priority === 'tradableGold' ? 'totalGold' : 'tradableGold';
+  return (
+    b[priority] - a[priority] ||
+    b[secondary] - a[secondary] ||
+    a.minCombatPower - b.minCombatPower ||
+    (a.mode === b.mode ? 0 : a.mode === 'party' ? -1 : 1) ||
+    a.difficultyId.localeCompare(b.difficultyId)
+  );
+}
+
+function haveSameRaids(a: readonly TCombatGoldRaid[], b: readonly TCombatGoldRaid[]) {
+  return (
+    a.length === b.length &&
+    a.every((raid) => b.some((item) => item.difficultyId === raid.difficultyId))
+  );
 }
