@@ -17,7 +17,7 @@ import CellSettingsModal from './cellSettingsModal/CellSettingsModal';
 import styles from './loaContentCell.module.scss';
 
 import { MdCheckBox, MdCheckBoxOutlineBlank, MdPause } from 'react-icons/md';
-import { LuCoins, LuGift, LuUserRound, LuUsers } from 'react-icons/lu';
+import { LuUserRound, LuUsers } from 'react-icons/lu';
 
 type TDisplayState = 'checked' | 'unchecked' | 'unavailable' | null;
 
@@ -101,18 +101,6 @@ export default function LoaContentCell(props: {
                     )?.label
                   }
                 </span>
-              </span>
-              <span
-                className={`${styles['gold-indicator']} ${!cell.isGoldRewardEnabled ? styles['is-disabled'] : ''}`}
-                role="img"
-                aria-label={cell.isGoldRewardEnabled ? '골드 수령' : '골드 미수령 · 추가 보상만'}
-                title={cell.isGoldRewardEnabled ? '골드 수령' : '골드 미수령 · 추가 보상만'}
-              >
-                {cell.isGoldRewardEnabled ? (
-                  <LuCoins aria-hidden="true" />
-                ) : (
-                  <LuGift aria-hidden="true" />
-                )}
               </span>
             </span>
             {displayedText && <span className={styles['text']}>{displayedText}</span>}
