@@ -22,7 +22,6 @@ import {
   reorderRows,
   updateCell,
 } from '@/app/lostark/loado/_util/taskTableData';
-import { syncRestGauge } from '@/app/lostark/loado/_util/restGauge';
 import { getLoadoTableData, saveLoadoTableData } from '@/app/lostark/loado/_util/loadoTableData';
 
 import DraggableList from '@/components/common/draggableList/DraggableList';
@@ -35,7 +34,7 @@ import LoaContentCell from './LoaContentCell';
 import styles from './loadoTable.module.scss';
 
 const CYCLE_POLICY = TASK_TABLE_CYCLE_POLICIES.lostark;
-const SYNC_OPTIONS = { cyclePolicy: CYCLE_POLICY, syncRestGauge };
+const SYNC_OPTIONS = { cyclePolicy: CYCLE_POLICY };
 
 export default function LoadoTable() {
   const [data, setData] = useState<TTaskTableData | null>(null);

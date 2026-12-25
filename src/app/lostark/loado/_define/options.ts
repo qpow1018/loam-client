@@ -7,8 +7,7 @@ export const PERIOD_OPTIONS: { value: TTaskTableResetPeriod; label: string }[] =
 ];
 
 export const TYPE_OPTIONS: { value: TTaskTableCellRole; label: string }[] = [
-  { value: 'checkbox', label: '체크박스' },
   { value: 'text', label: '텍스트' },
-  { value: 'restGauge', label: '휴식게이지' },
+  { value: 'checkbox', label: '체크박스' },
   { value: 'weekdayContent', label: '요일 컨텐츠' },
 ];

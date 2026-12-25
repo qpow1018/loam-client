@@ -1,19 +1,15 @@
 import type {
   TTaskTableCellRole,
   TTaskTableCellValue,
-  TTaskTableCellValueRestGauge,
   TTaskTableCheckboxState,
   TTaskTableCyclePolicy,
   TTaskTableData,
   TTaskTableDataRow,
 } from '@/types/taskTable';
-import { cyclesBetween, getCurrentCycleKey } from '@/app/lostark/loado/_util/taskTableCycle';
-
-type TSyncRestGauge = (cell: TTaskTableCellValueRestGauge, cycles: number) => number;
+import { getCurrentCycleKey } from '@/app/lostark/loado/_util/taskTableCycle';
 
 type TSyncCellsOptions = {
   cyclePolicy: TTaskTableCyclePolicy;
-  syncRestGauge?: TSyncRestGauge;
 };
 
 export function commitCellWrite<T extends TTaskTableCellValue>(
@@ -39,15 +35,6 @@ export function createEmptyCell(
   switch (row.role) {
     case 'text':
       return { ...base, role: 'text', text: '' };
-    case 'restGauge':
-      return {
-        ...base,
-        role: 'restGauge',
-        checkboxState: 'unchecked',
-        checkboxLabel: '',
-        restGauge: 0,
-        restGaugeUnavailableThreshold: 0,
-      };
     case 'weekdayContent':
       return {
         ...base,
@@ -84,15 +71,6 @@ export function changeCellRole(
   switch (newRole) {
     case 'text':
       return { ...base, role: 'text', text: '' };
-    case 'restGauge':
-      return {
-        ...base,
-        role: 'restGauge',
-        checkboxState,
-        checkboxLabel,
-        restGauge: 0,
-        restGaugeUnavailableThreshold: 0,
-      };
     case 'weekdayContent':
       return {
         ...base,
@@ -111,7 +89,7 @@ export function syncCells(
   options: TSyncCellsOptions,
   now: Date = new Date(),
 ): TTaskTableData {
-  const { cyclePolicy, syncRestGauge } = options;
+  const { cyclePolicy } = options;
   let changed = false;
   const nextCells: typeof state.cells = {};
 
@@ -137,7 +115,7 @@ export function syncCells(
         continue;
       }
 
-      nextRow[col.id] = syncCell(cell, currentCycleKey, syncRestGauge);
+      nextRow[col.id] = syncCell(cell, currentCycleKey);
       rowChanged = true;
     }
 
@@ -153,22 +131,8 @@ export function syncCells(
   return { ...state, cells: nextCells };
 }
 
-function syncCell(
-  cell: TTaskTableCellValue,
-  currentCycleKey: string,
-  syncRestGauge?: TSyncRestGauge,
-): TTaskTableCellValue {
+function syncCell(cell: TTaskTableCellValue, currentCycleKey: string): TTaskTableCellValue {
   switch (cell.role) {
-    case 'restGauge': {
-      const cycles = cyclesBetween(cell.lastAccumulatedCycleKey, currentCycleKey, cell.resetPeriod);
-      return {
-        ...cell,
-        restGauge: syncRestGauge?.(cell, cycles) ?? cell.restGauge,
-        cycleKey: currentCycleKey,
-        lastAccumulatedCycleKey: currentCycleKey,
-        checkboxState: 'unchecked',
-      };
-    }
     case 'checkbox':
     case 'weekdayContent':
       return {

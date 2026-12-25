@@ -6,7 +6,7 @@ export type TTaskTableCyclePolicy = {
   weeklyResetDay: number;
 };
 
-export type TTaskTableCellRole = 'checkbox' | 'text' | 'restGauge' | 'weekdayContent';
+export type TTaskTableCellRole = 'checkbox' | 'text' | 'weekdayContent';
 
 export type TTaskTableCheckboxState = 'checked' | 'unchecked';
 
@@ -38,7 +38,6 @@ export type TTaskTableDataRow = {
 export type TTaskTableCellValue =
   | TTaskTableCellValueCheckbox
   | TTaskTableCellValueText
-  | TTaskTableCellValueRestGauge
   | TTaskTableCellValueWeekdayContent;
 
 export type TTaskTableCellValueCheckbox = {
@@ -56,17 +55,6 @@ export type TTaskTableCellValueText = {
   lastAccumulatedCycleKey: string;
   resetPeriod: TTaskTableResetPeriod;
   text: string;
-};
-
-export type TTaskTableCellValueRestGauge = {
-  role: 'restGauge';
-  cycleKey: string;
-  lastAccumulatedCycleKey: string;
-  resetPeriod: TTaskTableResetPeriod;
-  checkboxState: TTaskTableCheckboxState | 'skip';
-  checkboxLabel: string;
-  restGauge: number;
-  restGaugeUnavailableThreshold: number;
 };
 
 export type TTaskTableCellValueWeekdayContent = {

@@ -13,7 +13,6 @@ import Button from '@/components/common/button/Button';
 import FormRow from '@/app/lostark/loado/_component/loadoTable/FormRow';
 import CheckboxFields from './CheckboxFields';
 import TextFields from './TextFields';
-import RestGaugeFields from './RestGaugeFields';
 import WeekdayContentFields from './WeekdayContentFields';
 
 import styles from './cellSettingsModal.module.scss';
@@ -33,7 +32,6 @@ export default function CellSettingsModal(props: {
       case 'text':
         return { ...cell, text: cell.text.trim() };
       case 'checkbox':
-      case 'restGauge':
       case 'weekdayContent':
         return { ...cell, checkboxLabel: cell.checkboxLabel.trim() };
     }
@@ -68,10 +66,6 @@ export default function CellSettingsModal(props: {
 
         {tempCellValue.role === 'text' && (
           <TextFields cell={tempCellValue} onChange={setTempCellValue} />
-        )}
-
-        {tempCellValue.role === 'restGauge' && (
-          <RestGaugeFields cell={tempCellValue} onChange={setTempCellValue} />
         )}
 
         {tempCellValue.role === 'weekdayContent' && (
