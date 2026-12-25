@@ -101,9 +101,7 @@ function CharacterListItem(props: {
               <p className={styles['nickname']}>{props.nickname}</p>
               {props.isMain && <span className={styles['main-badge']}>메인</span>}
             </div>
-            <p className={styles['class-name']}>
-              {props.className} · {props.itemLevel}
-            </p>
+            <p className={styles['class-name']}>{props.className}</p>
           </div>
         </div>
 
