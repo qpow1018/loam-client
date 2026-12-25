@@ -5,7 +5,7 @@ import type {
   TTaskTableData,
   TTaskTableRow,
 } from '@/types/taskTable';
-import { createEmptyCell } from '@/utils/taskTableCell';
+import { createEmptyCell } from '@/app/lostark/loado/_util/taskTableCell';
 
 export function addColumn(
   data: TTaskTableData,

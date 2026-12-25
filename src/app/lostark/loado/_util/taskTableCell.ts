@@ -7,7 +7,7 @@ import type {
   TTaskTableData,
   TTaskTableDataRow,
 } from '@/types/taskTable';
-import { cyclesBetween, getCurrentCycleKey } from '@/utils/taskTableCycle';
+import { cyclesBetween, getCurrentCycleKey } from '@/app/lostark/loado/_util/taskTableCycle';
 
 type TSyncRestGauge = (cell: TTaskTableCellValueRestGauge, cycles: number) => number;
 

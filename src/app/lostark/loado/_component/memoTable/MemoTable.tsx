@@ -12,7 +12,7 @@ import {
   deleteMemo,
   reorderMemos,
   type TMemoStorageKey,
-} from '@/utils/memoData';
+} from '@/app/lostark/loado/_util/memoData';
 
 import DraggableList from '@/components/common/draggableList/DraggableList';
 import Button from '@/components/common/button/Button';

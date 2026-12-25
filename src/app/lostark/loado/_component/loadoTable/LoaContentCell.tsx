@@ -4,8 +4,8 @@ import { useState } from 'react';
 
 import type { TTaskTableCellValue } from '@/types/taskTable';
 import { TASK_TABLE_CYCLE_POLICIES } from '@/define/taskTable';
-import { commitCellWrite } from '@/utils/taskTableCell';
-import { isWeekdayActive } from '@/utils/taskTableCycle';
+import { commitCellWrite } from '@/app/lostark/loado/_util/taskTableCell';
+import { isWeekdayActive } from '@/app/lostark/loado/_util/taskTableCycle';
 
 import TextEditModal from './textEditModal/TextEditModal';
 import CellSettingsModal from './cellSettingsModal/CellSettingsModal';

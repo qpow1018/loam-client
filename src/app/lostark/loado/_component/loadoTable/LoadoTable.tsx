@@ -10,7 +10,7 @@ import type {
   TTaskTableCellValue,
 } from '@/types/taskTable';
 import { TASK_TABLE_CYCLE_POLICIES } from '@/define/taskTable';
-import { createEmptyCell, syncCells } from '@/utils/taskTableCell';
+import { createEmptyCell, syncCells } from '@/app/lostark/loado/_util/taskTableCell';
 import {
   addColumn,
   updateColumn,
@@ -21,7 +21,7 @@ import {
   deleteRow,
   reorderRows,
   updateCell,
-} from '@/utils/taskTableData';
+} from '@/app/lostark/loado/_util/taskTableData';
 import { syncRestGauge } from '@/app/lostark/loado/_util/restGauge';
 import { getLoadoTableData, saveLoadoTableData } from '@/app/lostark/loado/_util/loadoTableData';
 

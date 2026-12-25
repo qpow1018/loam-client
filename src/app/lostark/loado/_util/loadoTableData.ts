@@ -2,7 +2,7 @@ import { storage, StorageKey } from '@/utils/storage';
 
 import type { TTaskTableData } from '@/types/taskTable';
 import { TASK_TABLE_CYCLE_POLICIES } from '@/define/taskTable';
-import { syncCells } from '@/utils/taskTableCell';
+import { syncCells } from '@/app/lostark/loado/_util/taskTableCell';
 
 import { syncRestGauge } from './restGauge';
 
