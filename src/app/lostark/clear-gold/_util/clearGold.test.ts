@@ -2,7 +2,12 @@ import { assert, it } from 'vitest';
 
 import { CLEAR_GOLD_REWARDS } from '@/app/lostark/clear-gold/_define/clearGoldRewards';
 import type { TCombatGoldOptions } from '@/app/lostark/clear-gold/_type/clearGold';
-import { calculateClearGoldSummary, createCombatGoldRows, formatGold } from './clearGold';
+import {
+  calculateClearGoldSummary,
+  createCombatGoldRows,
+  createCombatGoldComparisonRows,
+  formatGold,
+} from './clearGold';
 
 const DEFAULT_OPTIONS: TCombatGoldOptions = {
   mode: 'all',
@@ -145,3 +150,43 @@ for (const mode of ['all', 'party', 'companion'] as const) {
     }
   }
 }
+
+it('aligns both strategies at every recommendation change, including total-only thresholds', () => {
+  for (const mode of ['all', 'party', 'companion'] as const) {
+    for (const isNightmareExcluded of [true, false]) {
+      const options = { mode, isNightmareExcluded };
+      const rows = createCombatGoldComparisonRows(CLEAR_GOLD_REWARDS, options);
+      const tradable = createCombatGoldRows(CLEAR_GOLD_REWARDS, {
+        ...options,
+        priority: 'tradableGold',
+      });
+      const total = createCombatGoldRows(CLEAR_GOLD_REWARDS, { ...options, priority: 'totalGold' });
+      assert.deepEqual(
+        rows.map((row) => row.minCombatPower),
+        [...new Set([...tradable, ...total].map((row) => row.minCombatPower))].sort(
+          (a, b) => b - a,
+        ),
+      );
+      for (const row of rows) {
+        assert.deepEqual(
+          row.tradable,
+          tradable.find((item) => item.minCombatPower <= row.minCombatPower),
+        );
+        assert.deepEqual(
+          row.total,
+          total.find((item) => item.minCombatPower <= row.minCombatPower),
+        );
+      }
+    }
+  }
+  const row3900 = createCombatGoldComparisonRows(CLEAR_GOLD_REWARDS, {
+    mode: 'all',
+    isNightmareExcluded: true,
+  }).find((row) => row.minCombatPower === 3900)!;
+  assert.equal(row3900.tradable.totalGold, 92000);
+  assert.equal(row3900.total.totalGold, 100000);
+  assert.deepEqual(
+    createCombatGoldComparisonRows([], { mode: 'all', isNightmareExcluded: false }),
+    [],
+  );
+});

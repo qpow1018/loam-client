@@ -5,6 +5,7 @@ import type {
   TCombatGoldOptions,
   TCombatGoldRaid,
   TCombatGoldRow,
+  TCombatGoldComparisonRow,
 } from '@/app/lostark/clear-gold/_type/clearGold';
 
 const GOLD_NUMBER_FORMATTER = new Intl.NumberFormat('ko-KR');
@@ -82,6 +83,23 @@ export function createCombatGoldRows(
     });
   }
   return rows.reverse();
+}
+
+export function createCombatGoldComparisonRows(
+  contents: readonly TClearGoldRewardContent[],
+  options: Omit<TCombatGoldOptions, 'priority'>,
+): TCombatGoldComparisonRow[] {
+  const tradableRows = createCombatGoldRows(contents, { ...options, priority: 'tradableGold' });
+  const totalRows = createCombatGoldRows(contents, { ...options, priority: 'totalGold' });
+  const thresholds = [
+    ...new Set([...tradableRows, ...totalRows].map((row) => row.minCombatPower)),
+  ].sort((a, b) => b - a);
+
+  return thresholds.map((minCombatPower) => ({
+    minCombatPower,
+    tradable: tradableRows.find((row) => row.minCombatPower <= minCombatPower)!,
+    total: totalRows.find((row) => row.minCombatPower <= minCombatPower)!,
+  }));
 }
 
 function compareCombatGoldRaids(

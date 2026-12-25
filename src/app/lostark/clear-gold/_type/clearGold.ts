@@ -48,3 +48,9 @@ export type TCombatGoldRow = TClearGoldSummary & {
   maxCombatPower: number | null;
   raids: TCombatGoldRaid[];
 };
+
+export type TCombatGoldComparisonRow = {
+  minCombatPower: number;
+  tradable: TCombatGoldRow;
+  total: TCombatGoldRow;
+};
