@@ -5,7 +5,6 @@ import {
 } from '@/app/lostark/loado/_define/options';
 import ButtonGroup from '@/components/common/buttonGroup/ButtonGroup';
 import FormRow from '@/app/lostark/loado/_component/loadoTable/FormRow';
-import CheckboxFields from './CheckboxFields';
 
 export default function EndContentFields(props: {
   cell: TTaskTableCellValueEndContent;
@@ -15,10 +14,16 @@ export default function EndContentFields(props: {
 
   return (
     <>
-      <CheckboxFields
-        cell={{ ...cell, role: 'checkbox' }}
-        onChange={(next) => onChange({ ...cell, ...next, role: 'endContent' })}
-      />
+      <FormRow label="상태">
+        <ButtonGroup
+          options={[
+            { value: 'unchecked', label: '미체크' },
+            { value: 'checked', label: '체크' },
+          ]}
+          value={cell.checkboxState}
+          onChange={(checkboxState) => onChange({ ...cell, checkboxState })}
+        />
+      </FormRow>
       <FormRow label="파티 타입">
         <ButtonGroup
           options={END_CONTENT_MODE_OPTIONS}

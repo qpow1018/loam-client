@@ -27,5 +27,5 @@ export const END_CONTENT_DIFFICULTY_OPTIONS: { value: TEndContentDifficulty; lab
   { value: 'normal', label: '노말' },
   { value: 'hard', label: '하드' },
   { value: 'master', label: '마스터' },
-  { value: 'nightmare', label: '나이트메어' },
+  { value: 'nightmare', label: '나메' },
 ];

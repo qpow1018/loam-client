@@ -33,9 +33,10 @@ export default function CellSettingsModal(props: {
       case 'text':
         return { ...cell, text: cell.text.trim() };
       case 'checkbox':
-      case 'endContent':
       case 'weekdayContent':
         return { ...cell, checkboxLabel: cell.checkboxLabel.trim() };
+      case 'endContent':
+        return cell;
     }
   }
 

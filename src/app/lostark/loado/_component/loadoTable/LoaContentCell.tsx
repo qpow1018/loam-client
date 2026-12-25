@@ -81,30 +81,26 @@ export default function LoaContentCell(props: {
         {renderStateIcon(displayedState)}
 
         {cell.role === 'endContent' ? (
-          <>
-            <span className={styles['end-content-info']}>
-              <span className={styles['raid-chip']}>
-                <span className={styles['raid-mode']}>
-                  {cell.raidMode === 'party' ? (
-                    <LuUsers aria-hidden="true" />
-                  ) : (
-                    <LuUserRound aria-hidden="true" />
-                  )}
-                  {END_CONTENT_MODE_OPTIONS.find((option) => option.value === cell.raidMode)?.label}
-                </span>
-                <span
-                  className={`${styles['difficulty']} ${styles[`difficulty-${cell.difficulty}`]}`}
-                >
-                  {
-                    END_CONTENT_DIFFICULTY_OPTIONS.find(
-                      (option) => option.value === cell.difficulty,
-                    )?.label
-                  }
-                </span>
+          <span className={styles['end-content-info']}>
+            <span className={styles['raid-chip']}>
+              <span className={styles['raid-mode']}>
+                {cell.raidMode === 'party' ? (
+                  <LuUsers aria-hidden="true" />
+                ) : (
+                  <LuUserRound aria-hidden="true" />
+                )}
+                {END_CONTENT_MODE_OPTIONS.find((option) => option.value === cell.raidMode)?.label}
+              </span>
+              <span
+                className={`${styles['difficulty']} ${styles[`difficulty-${cell.difficulty}`]}`}
+              >
+                {
+                  END_CONTENT_DIFFICULTY_OPTIONS.find((option) => option.value === cell.difficulty)
+                    ?.label
+                }
               </span>
             </span>
-            {displayedText && <span className={styles['text']}>{displayedText}</span>}
-          </>
+          </span>
         ) : (
           displayedText && <span className={styles['text']}>{displayedText}</span>
         )}
