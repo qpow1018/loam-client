@@ -17,7 +17,6 @@ import CellSettingsModal from './cellSettingsModal/CellSettingsModal';
 import styles from './loaContentCell.module.scss';
 
 import { MdCheckBox, MdCheckBoxOutlineBlank, MdPause } from 'react-icons/md';
-import { LuUserRound, LuUsers } from 'react-icons/lu';
 
 type TDisplayState = 'checked' | 'unchecked' | 'unavailable' | null;
 
@@ -37,6 +36,10 @@ export default function LoaContentCell(props: {
   const displayedState: TDisplayState =
     cell.role === 'text' ? null : isInactiveWeekday ? 'unavailable' : cell.checkboxState;
   const displayedText = cell.role === 'text' ? cell.text : cell.checkboxLabel;
+  const tooltip =
+    cell.role === 'endContent'
+      ? `${END_CONTENT_MODE_OPTIONS.find((option) => option.value === cell.raidMode)?.label} · ${cell.isGoldRewardEnabled ? '골드 수령' : '골드 미수령'}`
+      : undefined;
 
   function handleChange(next: TTaskTableCellValue) {
     onChange(commitCellWrite(next, CYCLE_POLICY));
@@ -82,28 +85,17 @@ export default function LoaContentCell(props: {
 
         {cell.role === 'endContent' ? (
           <span className={styles['end-content-info']}>
-            <span className={styles['raid-chip']}>
-              <span className={styles['raid-mode']}>
-                {cell.raidMode === 'party' ? (
-                  <LuUsers aria-hidden="true" />
-                ) : (
-                  <LuUserRound aria-hidden="true" />
-                )}
-                {END_CONTENT_MODE_OPTIONS.find((option) => option.value === cell.raidMode)?.label}
-              </span>
-              <span
-                className={`${styles['difficulty']} ${styles[`difficulty-${cell.difficulty}`]}`}
-              >
-                {
-                  END_CONTENT_DIFFICULTY_OPTIONS.find((option) => option.value === cell.difficulty)
-                    ?.label
-                }
-              </span>
+            <span className={`${styles['difficulty']} ${styles[`difficulty-${cell.difficulty}`]}`}>
+              {
+                END_CONTENT_DIFFICULTY_OPTIONS.find((option) => option.value === cell.difficulty)
+                  ?.label
+              }
             </span>
           </span>
         ) : (
           displayedText && <span className={styles['text']}>{displayedText}</span>
         )}
+        {tooltip && <span className={styles['tooltip']}>{tooltip}</span>}
       </div>
 
       {isTextEditModalOpen && cell.role === 'text' && (
