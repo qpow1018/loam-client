@@ -316,3 +316,15 @@ export type TLostarkCombatSkill = {
     level: number | null;
   }[];
 };
+
+export type TResLostarkCombatPower = {
+  ok: boolean;
+  status: number;
+  data: { characterName: string; combatPower: string | null };
+};
+
+export type TResLostarkCombatPowerResult = {
+  characterName: string;
+  isSuccess: boolean;
+  combatPower: string | null;
+};

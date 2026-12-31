@@ -8,10 +8,6 @@ const corsHeaders = {
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 };
 
-type RequestBody = {
-  characterName?: string;
-};
-
 type SectionResult = {
   key: string;
   data: unknown;
@@ -1141,8 +1137,22 @@ Deno.serve(async (req) => {
       return authErrorResponse;
     }
 
-    const body = (await req.json()) as RequestBody;
-    const characterName = body.characterName?.trim();
+    let body: Record<string, unknown>;
+    try {
+      body = asRecord(await req.json());
+    } catch {
+      return Response.json(
+        { message: 'Invalid request body.' },
+        { status: 400, headers: corsHeaders },
+      );
+    }
+    const characterName = getString(body, 'characterName')?.trim();
+    if (body.profileOnly !== undefined && typeof body.profileOnly !== 'boolean') {
+      return Response.json(
+        { message: 'profileOnly must be a boolean.' },
+        { status: 400, headers: corsHeaders },
+      );
+    }
 
     if (!characterName) {
       return Response.json(
@@ -1164,7 +1174,9 @@ Deno.serve(async (req) => {
 
     try {
       results = await Promise.all(
-        sections.map((section) => fetchSection(characterName, section, apiKey)),
+        sections
+          .filter((section) => body.profileOnly !== true || section.key === 'profiles')
+          .map((section) => fetchSection(characterName, section, apiKey)),
       );
     } catch {
       return Response.json(
@@ -1179,8 +1191,19 @@ Deno.serve(async (req) => {
       rawPayload[result.key] = result.data;
     }
 
-    const summary = buildSummary(rawPayload);
     const profile = asRecord(rawPayload.profiles);
+    if (body.profileOnly === true) {
+      return Response.json(
+        {
+          ok: true,
+          status: 200,
+          data: { characterName, combatPower: getString(profile, 'CombatPower') },
+        },
+        { status: 200, headers: corsHeaders },
+      );
+    }
+
+    const summary = buildSummary(rawPayload);
 
     return Response.json(
       {

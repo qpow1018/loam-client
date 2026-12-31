@@ -8,6 +8,8 @@ import type {
   TReqCreateLostarkMyCharacter,
   TResLostarkSiblingCharacters,
   TResLostarkCharacterDetails,
+  TResLostarkCombatPower,
+  TResLostarkCombatPowerResult,
   TReqUpsertLostarkMainCharacterRow,
   TResLostarkMainCharacterRow,
   TResLostarkMainCharacter,
@@ -17,6 +19,7 @@ import type {
 
 const LOSTARK_MY_CHARACTERS_TABLE = 'lostark_my_characters';
 const LOSTARK_MAIN_CHARACTERS_TABLE = 'lostark_main_characters';
+const COMBAT_POWER_CONCURRENCY = 4;
 
 function normalizeManualMetrics(
   manualMetrics: Partial<TLostarkManualMetrics> | null | undefined = {},
@@ -476,4 +479,33 @@ export async function getCharacterDetails(characterName: string) {
       summary: normalizeCharacterSummary(response.data.summary),
     },
   };
+}
+
+// 전투력에 필요한 프로필만 최대 4명씩 조회하고, 모든 결과가 모인 뒤 반환한다.
+export async function getCharacterCombatPowers(
+  characterNames: string[],
+): Promise<TResLostarkCombatPowerResult[]> {
+  const results: TResLostarkCombatPowerResult[] = [];
+  for (let index = 0; index < characterNames.length; index += COMBAT_POWER_CONCURRENCY) {
+    const batch = characterNames.slice(index, index + COMBAT_POWER_CONCURRENCY);
+    const batchResults = await Promise.all(
+      batch.map(async (characterName): Promise<TResLostarkCombatPowerResult> => {
+        try {
+          const response = await supabaseFunctionClient.post<TResLostarkCombatPower>(
+            '/lostark-character-details',
+            { characterName, profileOnly: true },
+          );
+          return {
+            characterName,
+            isSuccess: response.ok,
+            combatPower: response.data.combatPower,
+          };
+        } catch {
+          return { characterName, isSuccess: false, combatPower: null };
+        }
+      }),
+    );
+    results.push(...batchResults);
+  }
+  return results;
 }

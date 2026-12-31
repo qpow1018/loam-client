@@ -17,7 +17,7 @@ import styles from './combatPowerPanel.module.scss';
 
 type TCombatPowerPreview = {
   targets: TTaskTableColumn[];
-  status: 'pending' | 'loading' | 'success' | 'error';
+  status: 'success' | 'error';
   combatPower?: string;
   fetchedAt?: string;
 };
@@ -47,52 +47,40 @@ export default function CombatPowerPanel(props: { isOpen: boolean; onClose: () =
 
     isLoadingRef.current = true;
     setIsLoading(true);
-    setExcludedNames([]);
-    const pending: Record<string, TCombatPowerPreview> = Object.fromEntries(
-      names.map((name) => [
-        name,
-        {
-          targets: columns.filter((column) => column.name === name),
-          status: 'pending',
-        },
-      ]),
-    );
-    setPreviews(pending);
-    let failedCount = 0;
-
     try {
-      for (const name of names) {
-        setPreviews((previous) => ({
-          ...previous,
-          [name]: { ...pending[name], status: 'loading' },
-        }));
-        try {
-          const response = await api.lostark.getCharacterDetails(name);
-          const combatPower = response.data.summary.profiles.combatPower;
-          const nextPower = parseCombatPower(combatPower ?? undefined);
-          if (!combatPower || nextPower === null) throw new Error('전투력 정보가 없습니다.');
-          const isNotIncreased = getLoadoTableData().columns.some(
-            (column) =>
-              column.name === name && (parseCombatPower(column.combatPower) ?? -1) >= nextPower,
-          );
-          if (isNotIncreased) setExcludedNames((previous) => [...previous, name]);
-          setPreviews((previous) => ({
-            ...previous,
-            [name]: {
-              ...pending[name],
-              status: 'success',
-              combatPower,
-              fetchedAt: new Date().toISOString(),
-            },
-          }));
-        } catch {
+      const results = await api.lostark.getCharacterCombatPowers(names);
+      const latestColumns = getLoadoTableData().columns;
+      const nextPreviews: Record<string, TCombatPowerPreview> = {};
+      const nextExcludedNames: string[] = [];
+      let failedCount = 0;
+
+      for (const result of results) {
+        const targets = columns.filter((column) => column.name === result.characterName);
+        const nextPower = parseCombatPower(result.combatPower ?? undefined);
+        if (!result.isSuccess || !result.combatPower || nextPower === null) {
+          nextPreviews[result.characterName] = { targets, status: 'error' };
           failedCount++;
-          setPreviews((previous) => ({
-            ...previous,
-            [name]: { ...pending[name], status: 'error' },
-          }));
+          continue;
+        }
+        nextPreviews[result.characterName] = {
+          targets,
+          status: 'success',
+          combatPower: result.combatPower,
+          fetchedAt: new Date().toISOString(),
+        };
+        if (
+          latestColumns.some(
+            (column) =>
+              column.name === result.characterName &&
+              (parseCombatPower(column.combatPower) ?? -1) >= nextPower,
+          )
+        ) {
+          nextExcludedNames.push(result.characterName);
         }
       }
+
+      setPreviews(nextPreviews);
+      setExcludedNames(nextExcludedNames);
       if (failedCount > 0) {
         toast.error(`${names.length}명 중 ${failedCount}명의 전투력을 불러오지 못했습니다.`);
       } else {
@@ -143,7 +131,7 @@ export default function CombatPowerPanel(props: { isOpen: boolean; onClose: () =
           <div className={styles['load-actions']}>
             <Button
               color="gray"
-              size="large"
+              size="medium"
               isLoading={isLoading}
               isDisabled={characters.length === 0}
               onClick={() => void handleLoad()}
@@ -151,7 +139,7 @@ export default function CombatPowerPanel(props: { isOpen: boolean; onClose: () =
               전투력 불러오기
             </Button>
             <Button
-              size="large"
+              size="medium"
               isDisabled={isLoading || selectedNames.length === 0}
               onClick={handleApply}
             >
