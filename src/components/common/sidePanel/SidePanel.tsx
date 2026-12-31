@@ -16,7 +16,7 @@ export default function SidePanel(props: {
   width?: CSSProperties['width'];
   id?: string;
 }) {
-  const { isOpen, onClose, title, children, width = '50vw', id } = props;
+  const { isOpen, onClose, title, children, width = '60vw', id } = props;
   const titleId = useId();
   const onCloseRef = useRef(onClose);
   const panelRef = useRef<HTMLElement>(null);
