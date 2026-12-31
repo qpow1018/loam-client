@@ -63,21 +63,21 @@ export default function Header(props: { isBackupReminderVisible?: boolean }) {
         <span className={styles['tool-divider']} aria-hidden="true" />
         <button
           type="button"
-          className={`${styles['navigation-link']} ${isCombatPowerPanelOpen ? styles['is-active'] : ''}`}
-          aria-expanded={isCombatPowerPanelOpen}
-          aria-controls={isCombatPowerPanelOpen ? 'combat-power-panel' : undefined}
-          onClick={() => setOpenPanel(isCombatPowerPanelOpen ? null : 'combatPower')}
-        >
-          전투력 갱신
-        </button>
-        <button
-          type="button"
           className={`${styles['navigation-link']} ${isRewardsPanelOpen ? styles['is-active'] : ''}`}
           aria-expanded={isRewardsPanelOpen}
           aria-controls={isRewardsPanelOpen ? 'rewards-panel' : undefined}
           onClick={() => setOpenPanel(isRewardsPanelOpen ? null : 'rewards')}
         >
           보상표
+        </button>
+        <button
+          type="button"
+          className={`${styles['navigation-link']} ${isCombatPowerPanelOpen ? styles['is-active'] : ''}`}
+          aria-expanded={isCombatPowerPanelOpen}
+          aria-controls={isCombatPowerPanelOpen ? 'combat-power-panel' : undefined}
+          onClick={() => setOpenPanel(isCombatPowerPanelOpen ? null : 'combatPower')}
+        >
+          전투력 갱신
         </button>
 
         <div className={styles['backup-reminder-slot']}>

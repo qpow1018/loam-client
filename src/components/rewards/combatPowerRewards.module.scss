@@ -55,84 +55,33 @@
 
   .combat-power {
     width: 72px;
-    color: $mint-light;
+    color: $text-primary;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 400;
     font-variant-numeric: tabular-nums;
     vertical-align: top;
-
-    span {
-      display: block;
-      margin-top: 5px;
-      font-size: 11px;
-      font-weight: 400;
-    }
-  }
-
-  .stage-row {
-    background: $mint-tint;
-
-    .combat-power {
-      border-right: 1px solid $border-soft;
-    }
   }
 
   .stage-title {
-    color: $mint-light;
-    font-weight: 500;
+    color: $text-secondary;
+    font-weight: 400;
   }
 
-  .is-current {
-    background: $rose-tint;
+  .raid-cathedral {
+    background: $loa-raid-cathedral-bg;
+  }
 
-    .combat-power {
-      box-shadow: inset 3px 0 $rose-accent;
-    }
+  .raid-serka {
+    background: $loa-raid-serka-bg;
+  }
+
+  .raid-belgardin {
+    background: $loa-raid-belgardin-bg;
   }
 
   .is-available {
-    background: $mint-tint;
-  }
-
-  .current-badge {
-    display: inline-block;
-    margin-left: 8px;
-    padding: 2px 6px;
-    border-radius: 3px;
-    background: $rose-tint;
-    color: $rose-light;
-    font-size: 11px;
-  }
-
-  .available-label {
-    color: $mint-light;
-    font-size: 11px;
-    font-weight: 400;
-    white-space: nowrap;
-  }
-
-  .stage-rewards {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-top: 12px;
-
-    > div {
-      display: grid;
-      grid-template-columns: 70px minmax(0, 1fr);
-      gap: 12px;
-    }
-
-    dt {
-      color: $text-primary;
-      font-weight: 500;
-    }
-
-    dd {
-      margin: 0;
-      color: $text-secondary;
-      word-break: keep-all;
-      overflow-wrap: anywhere;
+    .combat-power {
+      box-shadow: inset 3px 0 $mint-accent;
     }
   }
 
@@ -150,23 +99,8 @@
     border-radius: 3px;
     font-size: 11px;
     white-space: nowrap;
-
-    &.difficulty-노말 {
-      color: $mint-light;
-      background: $mint-tint;
-    }
-    &.difficulty-하드 {
-      color: $amber-light;
-      background: $amber-tint;
-    }
-    &.difficulty-마스터 {
-      color: $rose-light;
-      background: $rose-tint;
-    }
-    &.difficulty-나이트메어 {
-      color: $violet-light;
-      background: $violet-tint;
-    }
+    color: $text-secondary;
+    background: $bg-light;
   }
 
   .drop {

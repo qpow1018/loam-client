@@ -33,7 +33,7 @@
     white-space: nowrap;
 
     .difficulty {
-      --difficulty-color: #b6c0ca;
+      --difficulty-color: #{$loa-difficulty-normal};
 
       display: inline-flex;
       align-items: center;
@@ -56,13 +56,13 @@
       }
 
       &.difficulty-hard {
-        --difficulty-color: #79bded;
+        --difficulty-color: #{$loa-difficulty-hard};
       }
       &.difficulty-master {
-        --difficulty-color: #c2a5fd;
+        --difficulty-color: #{$loa-difficulty-master};
       }
       &.difficulty-nightmare {
-        --difficulty-color: #ff99a7;
+        --difficulty-color: #{$loa-difficulty-nightmare};
       }
     }
   }
