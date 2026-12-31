@@ -1,0 +1,25 @@
+.side-panel {
+  position: fixed;
+  top: $header-height;
+  right: 0;
+  bottom: 0;
+  overflow-y: auto;
+  background-color: $bg;
+  border-left: 1px solid $border-soft;
+  box-shadow: $shadow-popover;
+
+  .panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 20px;
+    border-bottom: 1px solid $border-soft;
+
+    h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+  }
+}

@@ -2,7 +2,9 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useState } from 'react';
 
+import CombatPowerPanel from '@/components/combatPower/CombatPowerPanel';
 import CloudBackupReminder from '@/components/header/CloudBackupReminder';
 
 import styles from './header.module.scss';
@@ -24,6 +26,11 @@ const SETTINGS_MENU: THeaderMenu = { name: '설정', link: '/settings' };
 export default function Header(props: { isBackupReminderVisible?: boolean }) {
   const { isBackupReminderVisible = true } = props;
   const pathname = usePathname();
+  const [isCombatPowerPanelOpen, setIsCombatPowerPanelOpen] = useState(false);
+
+  function handleCloseCombatPowerPanel() {
+    setIsCombatPowerPanelOpen(false);
+  }
 
   function renderMenu(menu: THeaderMenu) {
     const menuPathname = menu.link.split('?')[0];
@@ -50,6 +57,17 @@ export default function Header(props: { isBackupReminderVisible?: boolean }) {
       <nav className={styles['primary-navigation']} aria-label="주요 메뉴">
         {PRIMARY_MENUS.map(renderMenu)}
 
+        <span className={styles['tool-divider']} aria-hidden="true" />
+        <button
+          type="button"
+          className={`${styles['navigation-link']} ${isCombatPowerPanelOpen ? styles['is-active'] : ''}`}
+          aria-expanded={isCombatPowerPanelOpen}
+          aria-controls={isCombatPowerPanelOpen ? 'combat-power-panel' : undefined}
+          onClick={() => setIsCombatPowerPanelOpen(!isCombatPowerPanelOpen)}
+        >
+          전투력 갱신
+        </button>
+
         <div className={styles['backup-reminder-slot']}>
           {isBackupReminderVisible && <CloudBackupReminder settingsLink="/settings#backup" />}
         </div>
@@ -58,6 +76,8 @@ export default function Header(props: { isBackupReminderVisible?: boolean }) {
       <nav className={styles['utility-navigation']} aria-label="보조 메뉴">
         {renderMenu(SETTINGS_MENU)}
       </nav>
+
+      <CombatPowerPanel isOpen={isCombatPowerPanelOpen} onClose={handleCloseCombatPowerPanel} />
     </header>
   );
 }

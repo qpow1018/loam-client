@@ -45,11 +45,22 @@
     color: $text-primary;
     border-radius: $border-radius;
     text-decoration: none;
+    border: 0;
+    background-color: transparent;
+    cursor: pointer;
 
     &:hover,
     &.is-active {
       background-color: $mint-surface;
     }
+  }
+
+  .tool-divider {
+    flex-shrink: 0;
+    margin: 0 8px;
+    width: 1px;
+    height: 24px;
+    background-color: rgba($white, 0.35);
   }
 
   .backup-reminder-slot {
