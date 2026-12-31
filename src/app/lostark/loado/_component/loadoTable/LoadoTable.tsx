@@ -10,8 +10,9 @@ import type {
   TTaskTableCellValue,
 } from '@/types/taskTable';
 import { TASK_TABLE_CYCLE_POLICIES } from '@/define/taskTable';
-import { createEmptyCell, syncCells } from '@/utils/taskTableCell';
 import {
+  createEmptyCell,
+  syncCells,
   addColumn,
   updateColumn,
   deleteColumn,
@@ -21,7 +22,7 @@ import {
   deleteRow,
   reorderRows,
   updateCell,
-} from '@/utils/taskTableData';
+} from '@/utils/taskTable';
 import { useLoadoTableData } from '@/hooks/useLoadoTableData';
 
 import DraggableList from '@/components/common/draggableList/DraggableList';

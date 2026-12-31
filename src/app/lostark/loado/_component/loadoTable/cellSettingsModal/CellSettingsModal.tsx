@@ -4,7 +4,7 @@ import { useState } from 'react';
 
 import type { TTaskTableCellValue } from '@/types/taskTable';
 import { PERIOD_OPTIONS, TYPE_OPTIONS } from '@/define/loadoOptions';
-import { changeCellRole } from '@/utils/taskTableCell';
+import { changeCellRole } from '@/utils/taskTable';
 
 import Modal from '@/components/common/modal/Modal';
 import ButtonGroup from '@/components/common/buttonGroup/ButtonGroup';

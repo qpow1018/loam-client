@@ -3,7 +3,7 @@ import { isClient } from '@/utils/common';
 
 import type { TTaskTableData } from '@/types/taskTable';
 import { TASK_TABLE_CYCLE_POLICIES } from '@/define/taskTable';
-import { syncCells } from '@/utils/taskTableCell';
+import { syncCells } from '@/utils/taskTable';
 
 const CYCLE_POLICY = TASK_TABLE_CYCLE_POLICIES.lostark;
 const SYNC_OPTIONS = { cyclePolicy: CYCLE_POLICY };
@@ -49,21 +49,4 @@ export function getLoadoTableData(): TTaskTableData {
 export function saveLoadoTableData(data: TTaskTableData): void {
   storage.local.set(StorageKey.LOADO_TABLE, data);
   notifyLoadoTableDataChange();
-}
-
-// 요청 이후 변경된 할일·정렬·캐릭터를 보존하고, 요청 당시의 캐릭터 열만 갱신한다.
-export function applyCombatPowerUpdate(
-  data: TTaskTableData,
-  targets: TTaskTableData['columns'],
-  combatPower: string,
-  updatedAt: string,
-): TTaskTableData {
-  return {
-    ...data,
-    columns: data.columns.map((column) =>
-      targets.some((target) => target.id === column.id && target.name === column.name)
-        ? { ...column, combatPower, combatPowerUpdatedAt: updatedAt }
-        : column,
-    ),
-  };
 }

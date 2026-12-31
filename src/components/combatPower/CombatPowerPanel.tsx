@@ -8,11 +8,8 @@ import Checkbox from '@/components/common/form/Checkbox';
 import SidePanel from '@/components/common/sidePanel/SidePanel';
 import { useLoadoTableData } from '@/hooks/useLoadoTableData';
 import type { TTaskTableColumn } from '@/types/taskTable';
-import {
-  applyCombatPowerUpdate,
-  getLoadoTableData,
-  saveLoadoTableData,
-} from '@/utils/loadoTableData';
+import { getLoadoTableData, saveLoadoTableData } from '@/utils/loadoTableData';
+import { applyCombatPowerUpdate } from '@/utils/taskTable';
 
 import styles from './combatPowerPanel.module.scss';
 

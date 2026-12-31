@@ -4,8 +4,7 @@ import { useState } from 'react';
 
 import type { TTaskTableCellValue } from '@/types/taskTable';
 import { TASK_TABLE_CYCLE_POLICIES } from '@/define/taskTable';
-import { commitCellWrite } from '@/utils/taskTableCell';
-import { isWeekdayActive } from '@/utils/taskTableCycle';
+import { commitCellWrite, isWeekdayActive } from '@/utils/taskTable';
 import { END_CONTENT_DIFFICULTY_OPTIONS, END_CONTENT_MODE_OPTIONS } from '@/define/loadoOptions';
 
 import TextEditModal from './textEditModal/TextEditModal';

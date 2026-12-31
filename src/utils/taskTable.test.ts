@@ -2,7 +2,13 @@ import { describe, expect, it } from 'vitest';
 
 import { TASK_TABLE_CYCLE_POLICIES } from '@/define/taskTable';
 import type { TTaskTableCellValueEndContent, TTaskTableData } from '@/types/taskTable';
-import { changeCellRole, commitCellWrite, createEmptyCell, syncCells } from '@/utils/taskTableCell';
+import {
+  applyCombatPowerUpdate,
+  changeCellRole,
+  commitCellWrite,
+  createEmptyCell,
+  syncCells,
+} from '@/utils/taskTable';
 
 const POLICY = TASK_TABLE_CYCLE_POLICIES.lostark;
 const ROW = {
@@ -108,5 +114,65 @@ describe('end content cells', () => {
     const next = syncCells(data, { cyclePolicy: POLICY }, new Date('2026-12-25T03:00:00Z'));
     expect(next.cells).toEqual(data.cells);
     expect(next.rows).toHaveLength(3);
+  });
+});
+
+const UPDATED_AT = '2026-12-31T00:00:00.000Z';
+
+describe('combat power updates', () => {
+  it('merges into the latest table without replacing tasks or other characters', () => {
+    const data: TTaskTableData = {
+      columns: [
+        { id: 'b', name: '다른 캐릭터', combatPower: '100' },
+        { id: 'a', name: '대상 캐릭터', imageUrl: '/class.png' },
+        { id: 'duplicate', name: '대상 캐릭터' },
+      ],
+      rows: [
+        { id: 'task', kind: 'data', name: '추가한 할일', role: 'text', resetPeriod: 'permanent' },
+      ],
+      cells: {
+        task: {
+          a: {
+            role: 'text',
+            text: '갱신 중 수정한 메모',
+            cycleKey: 'permanent',
+            lastAccumulatedCycleKey: 'permanent',
+            resetPeriod: 'permanent',
+          },
+        },
+      },
+    };
+    const result = applyCombatPowerUpdate(
+      data,
+      data.columns.filter((column) => column.name === '대상 캐릭터'),
+      '123,456.78',
+      UPDATED_AT,
+    );
+
+    expect(result.columns.map((column) => column.id)).toEqual(['b', 'a', 'duplicate']);
+    expect(result.columns[0]).toBe(data.columns[0]);
+    expect(result.columns[1]).toMatchObject({
+      imageUrl: '/class.png',
+      combatPower: '123,456.78',
+      combatPowerUpdatedAt: UPDATED_AT,
+    });
+    expect(result.columns[2]).toMatchObject({ combatPower: '123,456.78' });
+    expect(result.rows).toBe(data.rows);
+    expect(result.cells).toBe(data.cells);
+    expect(data.columns[1].combatPower).toBeUndefined();
+  });
+
+  it('does not restore deleted columns or overwrite a replacement character', () => {
+    const targets = [
+      { id: 'deleted', name: '삭제한 캐릭터' },
+      { id: 'replaced', name: '기존 캐릭터' },
+    ];
+    const latest: TTaskTableData = {
+      columns: [{ id: 'replaced', name: '새 캐릭터' }],
+      rows: [],
+      cells: {},
+    };
+
+    expect(applyCombatPowerUpdate(latest, targets, '999', UPDATED_AT)).toEqual(latest);
   });
 });
