@@ -1,0 +1,214 @@
+.reward-flow {
+  padding-top: 20px;
+
+  .table-container {
+    overflow-x: auto;
+    border: 1px solid $border-soft;
+    border-radius: $border-radius;
+  }
+
+  table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  caption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  th,
+  td {
+    padding: 14px 12px;
+    border-bottom: 1px solid $border-soft;
+    text-align: left;
+  }
+
+  thead {
+    background: $bg-light;
+    color: $text-secondary;
+
+    th {
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    span {
+      display: block;
+      margin-top: 4px;
+      font-size: 11px;
+      font-weight: 400;
+    }
+  }
+
+  tbody tr:last-child {
+    th,
+    td {
+      border-bottom: 0;
+    }
+  }
+
+  .combat-power {
+    width: 72px;
+    color: $mint-light;
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    vertical-align: top;
+
+    span {
+      display: block;
+      margin-top: 5px;
+      font-size: 11px;
+      font-weight: 400;
+    }
+  }
+
+  .stage-row {
+    background: $mint-tint;
+
+    .combat-power {
+      border-right: 1px solid $border-soft;
+    }
+  }
+
+  .stage-title {
+    color: $mint-light;
+    font-weight: 500;
+  }
+
+  .is-current {
+    background: $rose-tint;
+
+    .combat-power {
+      box-shadow: inset 3px 0 $rose-accent;
+    }
+  }
+
+  .is-available {
+    background: $mint-tint;
+  }
+
+  .current-badge {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: $rose-tint;
+    color: $rose-light;
+    font-size: 11px;
+  }
+
+  .available-label {
+    color: $mint-light;
+    font-size: 11px;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  .stage-rewards {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+
+    > div {
+      display: grid;
+      grid-template-columns: 70px minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    dt {
+      color: $text-primary;
+      font-weight: 500;
+    }
+
+    dd {
+      margin: 0;
+      color: $text-secondary;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .raid-name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    min-width: 100px;
+    font-weight: 500;
+  }
+
+  .difficulty {
+    padding: 2px 5px;
+    border-radius: 3px;
+    font-size: 11px;
+    white-space: nowrap;
+
+    &.difficulty-노말 {
+      color: $mint-light;
+      background: $mint-tint;
+    }
+    &.difficulty-하드 {
+      color: $amber-light;
+      background: $amber-tint;
+    }
+    &.difficulty-마스터 {
+      color: $rose-light;
+      background: $rose-tint;
+    }
+    &.difficulty-나이트메어 {
+      color: $violet-light;
+      background: $violet-tint;
+    }
+  }
+
+  .drop {
+    color: $text-secondary;
+    white-space: nowrap;
+  }
+
+  .grades {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    min-width: 145px;
+
+    span {
+      white-space: nowrap;
+    }
+    .grade-rare {
+      color: $loa-grade-rare;
+    }
+    .grade-epic {
+      color: $violet-accent;
+    }
+    .grade-legendary {
+      color: $loa-grade-legendary;
+    }
+    .grade-relic {
+      color: $loa-grade-relic;
+    }
+    .grade-ancient {
+      color: $loa-grade-ancient;
+    }
+    .grade-special {
+      color: $mint-accent;
+    }
+  }
+
+  .equipment-count {
+    white-space: nowrap;
+    font-weight: 500;
+    span {
+      color: $text-secondary;
+      font-weight: 400;
+    }
+  }
+}

@@ -6,6 +6,7 @@ import { useState } from 'react';
 
 import CombatPowerPanel from '@/components/combatPower/CombatPowerPanel';
 import CloudBackupReminder from '@/components/header/CloudBackupReminder';
+import RewardsPanel from '@/components/rewards/RewardsPanel';
 
 import styles from './header.module.scss';
 
@@ -26,10 +27,12 @@ const SETTINGS_MENU: THeaderMenu = { name: '설정', link: '/settings' };
 export default function Header(props: { isBackupReminderVisible?: boolean }) {
   const { isBackupReminderVisible = true } = props;
   const pathname = usePathname();
-  const [isCombatPowerPanelOpen, setIsCombatPowerPanelOpen] = useState(false);
+  const [openPanel, setOpenPanel] = useState<'combatPower' | 'rewards' | null>(null);
+  const isCombatPowerPanelOpen = openPanel === 'combatPower';
+  const isRewardsPanelOpen = openPanel === 'rewards';
 
-  function handleCloseCombatPowerPanel() {
-    setIsCombatPowerPanelOpen(false);
+  function handleClosePanel() {
+    setOpenPanel(null);
   }
 
   function renderMenu(menu: THeaderMenu) {
@@ -63,9 +66,18 @@ export default function Header(props: { isBackupReminderVisible?: boolean }) {
           className={`${styles['navigation-link']} ${isCombatPowerPanelOpen ? styles['is-active'] : ''}`}
           aria-expanded={isCombatPowerPanelOpen}
           aria-controls={isCombatPowerPanelOpen ? 'combat-power-panel' : undefined}
-          onClick={() => setIsCombatPowerPanelOpen(!isCombatPowerPanelOpen)}
+          onClick={() => setOpenPanel(isCombatPowerPanelOpen ? null : 'combatPower')}
         >
           전투력 갱신
+        </button>
+        <button
+          type="button"
+          className={`${styles['navigation-link']} ${isRewardsPanelOpen ? styles['is-active'] : ''}`}
+          aria-expanded={isRewardsPanelOpen}
+          aria-controls={isRewardsPanelOpen ? 'rewards-panel' : undefined}
+          onClick={() => setOpenPanel(isRewardsPanelOpen ? null : 'rewards')}
+        >
+          보상표
         </button>
 
         <div className={styles['backup-reminder-slot']}>
@@ -77,7 +89,8 @@ export default function Header(props: { isBackupReminderVisible?: boolean }) {
         {renderMenu(SETTINGS_MENU)}
       </nav>
 
-      <CombatPowerPanel isOpen={isCombatPowerPanelOpen} onClose={handleCloseCombatPowerPanel} />
+      <CombatPowerPanel isOpen={isCombatPowerPanelOpen} onClose={handleClosePanel} />
+      <RewardsPanel isOpen={isRewardsPanelOpen} onClose={handleClosePanel} />
     </header>
   );
 }
