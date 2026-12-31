@@ -48,6 +48,9 @@
   }
 
   .combat-power {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
     font-size: 10px;
     color: $text-secondary;
     white-space: nowrap;

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { GiCrossedSwords } from 'react-icons/gi';
 
 import type { TTaskTableColumn } from '@/types/taskTable';
 
@@ -47,13 +48,10 @@ export default function LoaHeaderCell(props: {
             <span className={styles['nickname']}>{column.name}</span>
             <span
               className={styles['combat-power']}
-              title={
-                column.combatPowerUpdatedAt
-                  ? `갱신: ${new Date(column.combatPowerUpdatedAt).toLocaleString('ko-KR')}`
-                  : undefined
-              }
+              aria-label={`전투력 ${column.combatPower ?? '미조회'}`}
             >
-              전투력 {column.combatPower ?? '—'}
+              <GiCrossedSwords size={10} aria-hidden="true" />
+              {column.combatPower ?? '—'}
             </span>
           </div>
         </div>
