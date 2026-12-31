@@ -121,6 +121,12 @@ export function updateCell(
   };
 }
 
+export function parseCombatPower(value: string | undefined): number | null {
+  if (!value?.trim()) return null;
+  const numericValue = Number(value.replaceAll(',', ''));
+  return Number.isFinite(numericValue) && numericValue >= 0 ? numericValue : null;
+}
+
 // 요청 이후 변경된 할일·정렬·캐릭터를 보존하고, 요청 당시의 캐릭터 열만 갱신한다.
 export function applyCombatPowerUpdate(
   data: TTaskTableData,
@@ -128,6 +134,9 @@ export function applyCombatPowerUpdate(
   combatPower: string,
   updatedAt: string,
 ): TTaskTableData {
+  const nextPower = parseCombatPower(combatPower);
+  if (nextPower === null) return data;
+
   return {
     ...data,
     columns: data.columns.map((column) =>

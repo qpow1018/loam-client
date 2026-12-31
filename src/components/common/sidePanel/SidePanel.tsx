@@ -54,10 +54,10 @@ export default function SidePanel(props: {
       tabIndex={-1}
     >
       <div className={styles['panel-header']}>
-        <h2 id={titleId}>{title}</h2>
         <IconButton aria-label={`${title} 패널 닫기`} onClick={onClose}>
           <MdClose size={20} />
         </IconButton>
+        <h2 id={titleId}>{title}</h2>
       </div>
       <div className={styles['panel-body']}>{children}</div>
     </aside>

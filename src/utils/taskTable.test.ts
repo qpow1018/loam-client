@@ -7,6 +7,7 @@ import {
   changeCellRole,
   commitCellWrite,
   createEmptyCell,
+  parseCombatPower,
   syncCells,
 } from '@/utils/taskTable';
 
@@ -174,5 +175,72 @@ describe('combat power updates', () => {
     };
 
     expect(applyCombatPowerUpdate(latest, targets, '999', UPDATED_AT)).toEqual(latest);
+  });
+});
+
+describe('combat power parsing', () => {
+  it.each([
+    ['8,769.95', 8769.95],
+    [' 9,000 ', 9000],
+    ['0', 0],
+    [undefined, null],
+    ['', null],
+    ['invalid', null],
+    ['-1', null],
+  ] as const)('parses %s for comparison', (value, expected) => {
+    expect(parseCombatPower(value)).toBe(expected);
+  });
+});
+
+it.each(['invalid'])(
+  'does not replace stored combat power with an invalid value %s',
+  (combatPower) => {
+    const data: TTaskTableData = {
+      columns: [
+        {
+          id: 'character',
+          name: '캐릭터',
+          combatPower: '8,788.25',
+          combatPowerUpdatedAt: '2026-12-31T00:00:00.000Z',
+        },
+      ],
+      rows: [],
+      cells: {},
+    };
+    const targets = [{ id: 'character', name: '캐릭터', combatPower: '8,000' }];
+    expect(applyCombatPowerUpdate(data, targets, combatPower, '2026-12-31T01:00:00.000Z')).toEqual(
+      data,
+    );
+  },
+);
+
+it('allows applying an explicitly selected lower combat power', () => {
+  const data: TTaskTableData = {
+    columns: [{ id: 'character', name: '캐릭터', combatPower: '9,000' }],
+    rows: [],
+    cells: {},
+  };
+  expect(applyCombatPowerUpdate(data, data.columns, '8,700', UPDATED_AT).columns[0]).toMatchObject({
+    combatPower: '8,700',
+    combatPowerUpdatedAt: UPDATED_AT,
+  });
+});
+
+it('allows applying an unchanged combat power and updates its timestamp', () => {
+  const data: TTaskTableData = {
+    columns: [
+      {
+        id: 'character',
+        name: '캐릭터',
+        combatPower: '8,700',
+        combatPowerUpdatedAt: '2026-12-30T00:00:00.000Z',
+      },
+    ],
+    rows: [],
+    cells: {},
+  };
+  expect(applyCombatPowerUpdate(data, data.columns, '8,700', UPDATED_AT).columns[0]).toMatchObject({
+    combatPower: '8,700',
+    combatPowerUpdatedAt: UPDATED_AT,
   });
 });
