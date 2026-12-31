@@ -4,11 +4,7 @@ import { useState } from 'react';
 
 import type { TTaskTableCellValue } from '@/types/taskTable';
 import { commitCellWrite, isWeekdayActive } from '@/utils/taskTable';
-import {
-  TASK_TABLE_CYCLE_POLICIES,
-  END_CONTENT_DIFFICULTY_OPTIONS,
-  END_CONTENT_MODE_OPTIONS,
-} from '@/define/loado';
+import { TASK_TABLE_CYCLE_POLICIES, END_CONTENT_DIFFICULTY_OPTIONS } from '@/define/loado';
 
 import TextEditModal from './textEditModal/TextEditModal';
 import CellSettingsModal from './cellSettingsModal/CellSettingsModal';
@@ -38,7 +34,9 @@ export default function LoaContentCell(props: {
   const displayedText = cell.role === 'text' ? cell.text : cell.checkboxLabel;
   const tooltip =
     cell.role === 'endContent'
-      ? `${END_CONTENT_MODE_OPTIONS.find((option) => option.value === cell.raidMode)?.label} · ${cell.isGoldRewardEnabled ? '골드 수령' : '골드 미수령'}`
+      ? cell.isGoldRewardEnabled
+        ? '골드 수령'
+        : '골드 미수령'
       : undefined;
 
   function handleChange(next: TTaskTableCellValue) {

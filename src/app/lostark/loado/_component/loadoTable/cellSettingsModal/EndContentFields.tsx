@@ -1,5 +1,5 @@
 import type { TTaskTableCellValueEndContent } from '@/types/taskTable';
-import { END_CONTENT_DIFFICULTY_OPTIONS, END_CONTENT_MODE_OPTIONS } from '@/define/loado';
+import { END_CONTENT_DIFFICULTY_OPTIONS } from '@/define/loado';
 import ButtonGroup from '@/components/common/buttonGroup/ButtonGroup';
 import FormRow from '@/app/lostark/loado/_component/loadoTable/FormRow';
 
@@ -19,13 +19,6 @@ export default function EndContentFields(props: {
           ]}
           value={cell.checkboxState}
           onChange={(checkboxState) => onChange({ ...cell, checkboxState })}
-        />
-      </FormRow>
-      <FormRow label="파티 타입">
-        <ButtonGroup
-          options={END_CONTENT_MODE_OPTIONS}
-          value={cell.raidMode}
-          onChange={(raidMode) => onChange({ ...cell, raidMode })}
         />
       </FormRow>
       <FormRow label="난이도">
