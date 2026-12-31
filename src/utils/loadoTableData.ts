@@ -2,7 +2,7 @@ import { storage, StorageKey } from '@/utils/storage';
 import { isClient } from '@/utils/common';
 
 import type { TTaskTableData } from '@/types/taskTable';
-import { TASK_TABLE_CYCLE_POLICIES } from '@/define/taskTable';
+import { TASK_TABLE_CYCLE_POLICIES } from '@/define/loado';
 import { syncCells } from '@/utils/taskTable';
 
 const CYCLE_POLICY = TASK_TABLE_CYCLE_POLICIES.lostark;

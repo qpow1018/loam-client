@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { TASK_TABLE_CYCLE_POLICIES } from '@/define/taskTable';
+import { TASK_TABLE_CYCLE_POLICIES } from '@/define/loado';
 import type { TTaskTableCellValueEndContent, TTaskTableData } from '@/types/taskTable';
 import {
   applyCombatPowerUpdate,

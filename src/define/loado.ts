@@ -1,4 +1,5 @@
 import type {
+  TTaskTableCyclePolicy,
   TTaskTableResetPeriod,
   TTaskTableCellRole,
   TEndContentRaidMode,
@@ -29,3 +30,11 @@ export const END_CONTENT_DIFFICULTY_OPTIONS: { value: TEndContentDifficulty; lab
   { value: 'master', label: '마스터' },
   { value: 'nightmare', label: '나메' },
 ];
+
+export const TASK_TABLE_CYCLE_POLICIES = {
+  lostark: {
+    utcOffsetMinutes: 9 * 60,
+    dailyResetHour: 6,
+    weeklyResetDay: 3,
+  },
+} as const satisfies Record<string, TTaskTableCyclePolicy>;

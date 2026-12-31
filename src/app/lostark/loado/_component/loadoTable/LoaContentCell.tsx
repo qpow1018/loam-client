@@ -3,9 +3,12 @@
 import { useState } from 'react';
 
 import type { TTaskTableCellValue } from '@/types/taskTable';
-import { TASK_TABLE_CYCLE_POLICIES } from '@/define/taskTable';
 import { commitCellWrite, isWeekdayActive } from '@/utils/taskTable';
-import { END_CONTENT_DIFFICULTY_OPTIONS, END_CONTENT_MODE_OPTIONS } from '@/define/loadoOptions';
+import {
+  TASK_TABLE_CYCLE_POLICIES,
+  END_CONTENT_DIFFICULTY_OPTIONS,
+  END_CONTENT_MODE_OPTIONS,
+} from '@/define/loado';
 
 import TextEditModal from './textEditModal/TextEditModal';
 import CellSettingsModal from './cellSettingsModal/CellSettingsModal';

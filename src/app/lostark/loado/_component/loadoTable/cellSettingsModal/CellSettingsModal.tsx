@@ -3,7 +3,7 @@
 import { useState } from 'react';
 
 import type { TTaskTableCellValue } from '@/types/taskTable';
-import { PERIOD_OPTIONS, TYPE_OPTIONS } from '@/define/loadoOptions';
+import { PERIOD_OPTIONS, TYPE_OPTIONS } from '@/define/loado';
 import { changeCellRole } from '@/utils/taskTable';
 
 import Modal from '@/components/common/modal/Modal';

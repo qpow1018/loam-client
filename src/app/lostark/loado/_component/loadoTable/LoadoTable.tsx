@@ -9,7 +9,7 @@ import type {
   TTaskTableRow,
   TTaskTableCellValue,
 } from '@/types/taskTable';
-import { TASK_TABLE_CYCLE_POLICIES } from '@/define/taskTable';
+import { TASK_TABLE_CYCLE_POLICIES } from '@/define/loado';
 import {
   createEmptyCell,
   syncCells,

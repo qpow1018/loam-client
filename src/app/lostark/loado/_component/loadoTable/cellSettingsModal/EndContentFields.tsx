@@ -1,5 +1,5 @@
 import type { TTaskTableCellValueEndContent } from '@/types/taskTable';
-import { END_CONTENT_DIFFICULTY_OPTIONS, END_CONTENT_MODE_OPTIONS } from '@/define/loadoOptions';
+import { END_CONTENT_DIFFICULTY_OPTIONS, END_CONTENT_MODE_OPTIONS } from '@/define/loado';
 import ButtonGroup from '@/components/common/buttonGroup/ButtonGroup';
 import FormRow from '@/app/lostark/loado/_component/loadoTable/FormRow';
 
