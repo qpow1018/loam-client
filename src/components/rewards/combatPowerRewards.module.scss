@@ -22,11 +22,16 @@
     clip-path: inset(50%);
   }
 
+  tr {
+    height: 48px;
+  }
+
   th,
   td {
-    padding: 14px 12px;
+    padding: 8px 12px;
     border-bottom: 1px solid $border-soft;
     text-align: left;
+    vertical-align: middle;
   }
 
   thead {
@@ -40,7 +45,7 @@
 
     span {
       display: block;
-      margin-top: 4px;
+      margin-top: 0;
       font-size: 11px;
       font-weight: 400;
     }
@@ -59,7 +64,6 @@
     font-size: 14px;
     font-weight: 400;
     font-variant-numeric: tabular-nums;
-    vertical-align: top;
   }
 
   .stage-title {
@@ -87,7 +91,7 @@
 
   .raid-name {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
     gap: 6px;
     min-width: 100px;
@@ -108,9 +112,33 @@
     white-space: nowrap;
   }
 
+  .gold {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+
+    strong {
+      display: block;
+      color: $loa-gold;
+      font-weight: 500;
+    }
+
+    span {
+      display: block;
+      margin-top: 0;
+      color: $text-secondary;
+      font-size: 11px;
+    }
+  }
+
+  .gold-note {
+    margin-top: 12px;
+    color: $text-secondary;
+    font-size: 11px;
+  }
+
   .grades {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 4px 10px;
     min-width: 145px;
 
@@ -134,15 +162,6 @@
     }
     .grade-special {
       color: $mint-accent;
-    }
-  }
-
-  .equipment-count {
-    white-space: nowrap;
-    font-weight: 500;
-    span {
-      color: $text-secondary;
-      font-weight: 400;
     }
   }
 }

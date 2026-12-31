@@ -26,7 +26,6 @@ export const RAID_UNLOCKS = [
       ['rare', '희귀', 60],
       ['epic', '영웅', 40],
     ],
-    count: 2,
   },
   {
     combatPower: 1250,
@@ -37,7 +36,6 @@ export const RAID_UNLOCKS = [
       ['rare', '희귀', 60],
       ['epic', '영웅', 40],
     ],
-    count: 2,
   },
   {
     combatPower: 2000,
@@ -48,7 +46,6 @@ export const RAID_UNLOCKS = [
       ['rare', '희귀', 60],
       ['epic', '영웅', 40],
     ],
-    count: 2,
   },
   {
     combatPower: 2350,
@@ -59,7 +56,6 @@ export const RAID_UNLOCKS = [
       ['epic', '영웅', 60],
       ['legendary', '전설', 40],
     ],
-    count: 2,
   },
   {
     combatPower: 2650,
@@ -70,7 +66,6 @@ export const RAID_UNLOCKS = [
       ['epic', '영웅', 60],
       ['legendary', '전설', 40],
     ],
-    count: 2,
   },
   {
     combatPower: 3400,
@@ -81,7 +76,6 @@ export const RAID_UNLOCKS = [
       ['epic', '영웅', 60],
       ['legendary', '전설', 40],
     ],
-    count: 2,
   },
   {
     combatPower: 3900,
@@ -92,7 +86,6 @@ export const RAID_UNLOCKS = [
       ['epic', '영웅', 40],
       ['legendary', '전설', 60],
     ],
-    count: 2,
   },
   {
     combatPower: 4400,
@@ -103,7 +96,6 @@ export const RAID_UNLOCKS = [
       ['legendary', '전설', 70],
       ['relic', '유물', 30],
     ],
-    count: 2,
   },
   {
     combatPower: 5700,
@@ -115,7 +107,6 @@ export const RAID_UNLOCKS = [
       ['relic', '유물', 25],
       ['ancient', '고대', 15],
     ],
-    count: 2,
   },
   {
     combatPower: 6900,
@@ -127,7 +118,6 @@ export const RAID_UNLOCKS = [
       ['ancient', '고대', 27],
       ['special', '특수고대', 3],
     ],
-    count: 3,
   },
   {
     combatPower: 8800,
@@ -139,6 +129,5 @@ export const RAID_UNLOCKS = [
       ['ancient', '고대', 27],
       ['special', '특수고대', 3],
     ],
-    count: 3,
   },
 ] as const;
