@@ -15,6 +15,7 @@ import CellSettingsModal from './cellSettingsModal/CellSettingsModal';
 
 import styles from './loaContentCell.module.scss';
 
+import { GiTwoCoins } from 'react-icons/gi';
 import { MdCheckBox, MdCheckBoxOutlineBlank, MdPause } from 'react-icons/md';
 
 type TDisplayState = 'checked' | 'unchecked' | 'unavailable' | null;
@@ -89,6 +90,14 @@ export default function LoaContentCell(props: {
                 END_CONTENT_DIFFICULTY_OPTIONS.find((option) => option.value === cell.difficulty)
                   ?.label
               }
+              {cell.isGoldRewardEnabled && (
+                <GiTwoCoins
+                  className={styles['gold-icon']}
+                  size={12}
+                  role="img"
+                  aria-label="골드 수령"
+                />
+              )}
             </span>
           </span>
         ) : (
