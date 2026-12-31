@@ -1,4 +1,4 @@
-import type { TClearGoldRewardContent } from '@/app/lostark/clear-gold/_type/clearGold';
+import type { TClearGoldRewardContent } from '@/types/clearGold';
 
 // 출처: https://cdn-lostark.game.onstove.com/uploadfiles/97f8fbe1de1f40a4ad8fd25d347c96f4.html
 export const CLEAR_GOLD_REWARDS = [

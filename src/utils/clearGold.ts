@@ -6,7 +6,7 @@ import type {
   TCombatGoldRaid,
   TCombatGoldRow,
   TCombatGoldComparisonRow,
-} from '@/app/lostark/clear-gold/_type/clearGold';
+} from '@/types/clearGold';
 
 const GOLD_NUMBER_FORMATTER = new Intl.NumberFormat('ko-KR');
 const MAX_REWARD_RAID_COUNT = 2;

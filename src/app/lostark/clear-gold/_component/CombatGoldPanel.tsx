@@ -2,12 +2,9 @@
 
 import { useState } from 'react';
 
-import { CLEAR_GOLD_REWARDS } from '@/app/lostark/clear-gold/_define/clearGoldRewards';
-import type { TCombatGoldOptions, TCombatGoldRow } from '@/app/lostark/clear-gold/_type/clearGold';
-import {
-  createCombatGoldComparisonRows,
-  formatGold,
-} from '@/app/lostark/clear-gold/_util/clearGold';
+import { CLEAR_GOLD_REWARDS } from '@/define/clearGoldRewards';
+import type { TCombatGoldOptions, TCombatGoldRow } from '@/types/clearGold';
+import { createCombatGoldComparisonRows, formatGold } from '@/utils/clearGold';
 import Checkbox from '@/components/common/form/Checkbox';
 
 import styles from './combatGoldPanel.module.scss';

@@ -1,13 +1,13 @@
 import { assert, it } from 'vitest';
 
-import { CLEAR_GOLD_REWARDS } from '@/app/lostark/clear-gold/_define/clearGoldRewards';
-import type { TCombatGoldOptions } from '@/app/lostark/clear-gold/_type/clearGold';
+import { CLEAR_GOLD_REWARDS } from '@/define/clearGoldRewards';
+import type { TCombatGoldOptions } from '@/types/clearGold';
 import {
   calculateClearGoldSummary,
   createCombatGoldRows,
   createCombatGoldComparisonRows,
   formatGold,
-} from './clearGold';
+} from '@/utils/clearGold';
 
 const DEFAULT_OPTIONS: TCombatGoldOptions = {
   mode: 'all',

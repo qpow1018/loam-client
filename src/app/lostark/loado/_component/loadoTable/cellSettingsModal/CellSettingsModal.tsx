@@ -3,7 +3,7 @@
 import { useState } from 'react';
 
 import type { TTaskTableCellValue } from '@/types/taskTable';
-import { PERIOD_OPTIONS, TYPE_OPTIONS } from '@/app/lostark/loado/_define/options';
+import { PERIOD_OPTIONS, TYPE_OPTIONS } from '@/define/loadoOptions';
 import { changeCellRole } from '@/utils/taskTableCell';
 
 import Modal from '@/components/common/modal/Modal';

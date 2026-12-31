@@ -1,7 +1,7 @@
 import { assert, it } from 'vitest';
 
-import { CLEAR_GOLD_REWARDS } from './clearGoldRewards';
-import { calculateClearGoldSummary } from '../_util/clearGold';
+import { CLEAR_GOLD_REWARDS } from '@/define/clearGoldRewards';
+import { calculateClearGoldSummary } from '@/utils/clearGold';
 
 it('matches official combat power, tradable gold, bound gold and extra reward totals for all 17 mode/difficulty combinations', () => {
   const actual = CLEAR_GOLD_REWARDS.flatMap((content) =>

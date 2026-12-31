@@ -6,10 +6,7 @@ import type { TTaskTableCellValue } from '@/types/taskTable';
 import { TASK_TABLE_CYCLE_POLICIES } from '@/define/taskTable';
 import { commitCellWrite } from '@/utils/taskTableCell';
 import { isWeekdayActive } from '@/utils/taskTableCycle';
-import {
-  END_CONTENT_DIFFICULTY_OPTIONS,
-  END_CONTENT_MODE_OPTIONS,
-} from '@/app/lostark/loado/_define/options';
+import { END_CONTENT_DIFFICULTY_OPTIONS, END_CONTENT_MODE_OPTIONS } from '@/define/loadoOptions';
 
 import TextEditModal from './textEditModal/TextEditModal';
 import CellSettingsModal from './cellSettingsModal/CellSettingsModal';

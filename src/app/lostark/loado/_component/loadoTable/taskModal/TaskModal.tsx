@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 
 import type { TTaskTableDataRow } from '@/types/taskTable';
-import { PERIOD_OPTIONS, TYPE_OPTIONS } from '@/app/lostark/loado/_define/options';
+import { PERIOD_OPTIONS, TYPE_OPTIONS } from '@/define/loadoOptions';
 
 import Modal from '@/components/common/modal/Modal';
 import Confirm from '@/components/common/modal/Confirm';

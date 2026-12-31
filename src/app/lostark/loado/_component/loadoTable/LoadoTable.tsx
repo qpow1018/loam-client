@@ -21,7 +21,7 @@ import {
   deleteRow,
   reorderRows,
   updateCell,
-} from '@/app/lostark/loado/_util/taskTableData';
+} from '@/utils/taskTableData';
 import { useLoadoTableData } from '@/hooks/useLoadoTableData';
 
 import DraggableList from '@/components/common/draggableList/DraggableList';

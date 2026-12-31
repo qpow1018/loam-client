@@ -2,13 +2,13 @@
 
 import { useState } from 'react';
 
-import { CLEAR_GOLD_REWARDS } from '@/app/lostark/clear-gold/_define/clearGoldRewards';
+import { CLEAR_GOLD_REWARDS } from '@/define/clearGoldRewards';
 import type {
   TClearGoldMode,
   TClearGoldRewardDifficulty,
   TClearGoldRewardContent,
-} from '@/app/lostark/clear-gold/_type/clearGold';
-import { calculateClearGoldSummary, formatGold } from '@/app/lostark/clear-gold/_util/clearGold';
+} from '@/types/clearGold';
+import { calculateClearGoldSummary, formatGold } from '@/utils/clearGold';
 
 import styles from './clearGoldPanel.module.scss';
 
