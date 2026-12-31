@@ -6,7 +6,7 @@ import type {
   TTaskTableData,
   TTaskTableDataRow,
 } from '@/types/taskTable';
-import { getCurrentCycleKey } from '@/app/lostark/loado/_util/taskTableCycle';
+import { getCurrentCycleKey } from '@/utils/taskTableCycle';
 
 type TSyncCellsOptions = {
   cyclePolicy: TTaskTableCyclePolicy;

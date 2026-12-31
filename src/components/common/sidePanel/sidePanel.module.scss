@@ -3,12 +3,21 @@
   top: $header-height;
   right: 0;
   bottom: 0;
-  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   background-color: $bg;
   border-left: 1px solid $border-soft;
   box-shadow: $shadow-popover;
 
+  .panel-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
   .panel-header {
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;

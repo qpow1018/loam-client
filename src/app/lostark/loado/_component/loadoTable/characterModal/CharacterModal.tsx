@@ -47,6 +47,11 @@ export default function CharacterModal(props: {
       id: prev?.id ?? uuidv4(),
       name: character.nickname,
       imageUrl: getClassImageUrl(character.className),
+      className: character.className,
+      ...(prev?.name === character.nickname && {
+        combatPower: prev.combatPower,
+        combatPowerUpdatedAt: prev.combatPowerUpdatedAt,
+      }),
     }));
   }
 

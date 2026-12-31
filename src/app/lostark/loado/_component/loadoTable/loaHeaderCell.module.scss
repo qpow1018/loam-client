@@ -40,6 +40,19 @@
     }
   }
 
+  .character-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .combat-power {
+    font-size: 10px;
+    color: $text-secondary;
+    white-space: nowrap;
+  }
+
   .nickname {
     min-width: 0;
     overflow: hidden;

@@ -2,8 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { TASK_TABLE_CYCLE_POLICIES } from '@/define/taskTable';
 import type { TTaskTableCellValueEndContent, TTaskTableData } from '@/types/taskTable';
-import { migrateLoadoTableData } from './loadoTableData';
-import { changeCellRole, commitCellWrite, createEmptyCell, syncCells } from './taskTableCell';
+import { changeCellRole, commitCellWrite, createEmptyCell, syncCells } from '@/utils/taskTableCell';
 
 const POLICY = TASK_TABLE_CYCLE_POLICIES.lostark;
 const ROW = {
@@ -73,13 +72,12 @@ describe('end content cells', () => {
     });
   });
 
-  it('resets only completion at the next week and retains settings through backup migration', () => {
+  it('resets only completion at the next week and retains settings', () => {
     const data: TTaskTableData = {
       columns: [{ id: 'character', name: '캐릭터' }],
       rows: [ROW],
       cells: { raid: { character: CELL } },
     };
-    expect(migrateLoadoTableData(data)).toEqual(data);
     expect(syncCells(data, { cyclePolicy: POLICY }, new Date('2026-12-25T03:00:00Z'))).toBe(data);
     const next = syncCells(data, { cyclePolicy: POLICY }, new Date('2026-12-30T03:00:00Z'));
     expect(next.cells.raid.character).toEqual({

@@ -1,4 +1,7 @@
-import { MdCheck } from 'react-icons/md';
+'use client';
+
+import { useEffect, useRef } from 'react';
+import { MdCheck, MdRemove } from 'react-icons/md';
 
 import styles from './checkbox.module.scss';
 
@@ -6,6 +9,7 @@ type TCheckboxSize = 'small' | 'medium';
 
 export default function Checkbox(props: {
   isChecked: boolean;
+  isIndeterminate?: boolean;
   onChange: (isChecked: boolean) => void;
   label: React.ReactNode;
   size?: TCheckboxSize;
@@ -15,6 +19,7 @@ export default function Checkbox(props: {
 }) {
   const {
     isChecked,
+    isIndeterminate = false,
     onChange,
     label,
     size = 'medium',
@@ -23,11 +28,18 @@ export default function Checkbox(props: {
     className,
   } = props;
 
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (inputRef.current) inputRef.current.indeterminate = isIndeterminate;
+  }, [isIndeterminate]);
+
   return (
     <label
       className={`${styles['checkbox']} ${styles[`size-${size}`]} ${isDisabled ? styles['is-disabled'] : ''} ${className ?? ''}`}
     >
       <input
+        ref={inputRef}
         type="checkbox"
         checked={isChecked}
         disabled={isDisabled}
@@ -35,10 +47,10 @@ export default function Checkbox(props: {
         onChange={(event) => onChange(event.target.checked)}
       />
       <span
-        className={`${styles['control']} ${isChecked ? styles['is-checked'] : ''}`}
+        className={`${styles['control']} ${isChecked || isIndeterminate ? styles['is-checked'] : ''}`}
         aria-hidden="true"
       >
-        <MdCheck />
+        {isIndeterminate ? <MdRemove /> : <MdCheck />}
       </span>
       {label}
     </label>

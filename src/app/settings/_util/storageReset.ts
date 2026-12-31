@@ -1,4 +1,5 @@
 import { StorageKey, storage } from '@/utils/storage';
+import { notifyLoadoTableDataChange } from '@/utils/loadoTableData';
 
 export type TResetTarget = 'lostark' | 'loado' | 'loadoMemo';
 
@@ -43,6 +44,10 @@ export function resetStorageTarget(target: TResetTarget) {
   const resetTarget = RESET_TARGETS[target];
   for (const key of resetTarget.keys) {
     storage.local.remove(key);
+  }
+
+  if (resetTarget.keys.includes(StorageKey.LOADO_TABLE)) {
+    notifyLoadoTableDataChange();
   }
 
   return resetTarget;

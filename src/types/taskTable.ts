@@ -24,6 +24,8 @@ export type TTaskTableColumn = {
   name: string;
   className?: string;
   imageUrl?: string;
+  combatPower?: string;
+  combatPowerUpdatedAt?: string;
 };
 
 export type TTaskTableRow = TTaskTableDataRow | { kind: 'divider'; id: string };

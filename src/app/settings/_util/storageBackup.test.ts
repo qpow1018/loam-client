@@ -55,3 +55,22 @@ describe('storage backup', () => {
     });
   });
 });
+
+it('round-trips combat power and its timestamp in table backups', () => {
+  const table = {
+    ...TABLE,
+    columns: [
+      {
+        id: 'character',
+        name: '캐릭터',
+        combatPower: '123,456.78',
+        combatPowerUpdatedAt: '2026-12-31T00:00:00.000Z',
+      },
+    ],
+  };
+  saved.set(StorageKey.LOADO_TABLE, JSON.stringify(table));
+  const backup = createBackupPayload();
+  saved.delete(StorageKey.LOADO_TABLE);
+  restoreBackupPayload(backup);
+  expect(JSON.parse(saved.get(StorageKey.LOADO_TABLE)!)).toEqual(table);
+});

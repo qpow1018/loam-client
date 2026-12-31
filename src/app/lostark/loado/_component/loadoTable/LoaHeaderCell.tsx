@@ -43,7 +43,19 @@ export default function LoaHeaderCell(props: {
               <img src={column.imageUrl} alt="" />
             </div>
           )}
-          <span className={styles['nickname']}>{column.name}</span>
+          <div className={styles['character-text']}>
+            <span className={styles['nickname']}>{column.name}</span>
+            <span
+              className={styles['combat-power']}
+              title={
+                column.combatPowerUpdatedAt
+                  ? `갱신: ${new Date(column.combatPowerUpdatedAt).toLocaleString('ko-KR')}`
+                  : undefined
+              }
+            >
+              전투력 {column.combatPower ?? '—'}
+            </span>
+          </div>
         </div>
       </div>
 

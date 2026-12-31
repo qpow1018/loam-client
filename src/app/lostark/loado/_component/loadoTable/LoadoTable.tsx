@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 
 import type {
@@ -10,7 +10,7 @@ import type {
   TTaskTableCellValue,
 } from '@/types/taskTable';
 import { TASK_TABLE_CYCLE_POLICIES } from '@/define/taskTable';
-import { createEmptyCell, syncCells } from '@/app/lostark/loado/_util/taskTableCell';
+import { createEmptyCell, syncCells } from '@/utils/taskTableCell';
 import {
   addColumn,
   updateColumn,
@@ -22,7 +22,7 @@ import {
   reorderRows,
   updateCell,
 } from '@/app/lostark/loado/_util/taskTableData';
-import { getLoadoTableData, saveLoadoTableData } from '@/app/lostark/loado/_util/loadoTableData';
+import { useLoadoTableData } from '@/hooks/useLoadoTableData';
 
 import DraggableList from '@/components/common/draggableList/DraggableList';
 import RowDivider from '@/app/lostark/loado/_component/loadoTable/RowDivider';
@@ -37,18 +37,14 @@ const CYCLE_POLICY = TASK_TABLE_CYCLE_POLICIES.lostark;
 const SYNC_OPTIONS = { cyclePolicy: CYCLE_POLICY };
 
 export default function LoadoTable() {
-  const [data, setData] = useState<TTaskTableData | null>(null);
+  const [data, setData] = useLoadoTableData();
 
-  // localStorage는 클라이언트에서만 접근 가능하므로 마운트 이후에 읽어 상태에 반영한다.
-  // 추가로 탭 visibility / focus / 주기적 polling으로 06:00 KST 사이클 경계를 넘었을 때 자동 재동기화.
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setData(getLoadoTableData());
-
     function resync() {
-      setData((prev) => (prev === null ? prev : syncCells(prev, SYNC_OPTIONS)));
+      setData((previous) => syncCells(previous, SYNC_OPTIONS));
     }
 
+    resync();
     document.addEventListener('visibilitychange', resync);
     window.addEventListener('focus', resync);
     const intervalId = window.setInterval(resync, 5 * 60 * 1000);
@@ -58,27 +54,11 @@ export default function LoadoTable() {
       window.removeEventListener('focus', resync);
       window.clearInterval(intervalId);
     };
-  }, []);
-
-  // 데이터가 바뀌면 localStorage에 저장. 로드 전(null)엔 스킵.
-  useEffect(() => {
-    if (data === null) return;
-    saveLoadoTableData(data);
-  }, [data]);
-
-  // children에는 non-null setter를 노출 — 핸들러마다 null 가드를 반복하지 않기 위함.
-  function setNonNullData(action: React.SetStateAction<TTaskTableData>) {
-    setData((prev) => {
-      if (prev === null) return prev;
-      return typeof action === 'function'
-        ? (action as (p: TTaskTableData) => TTaskTableData)(prev)
-        : action;
-    });
-  }
+  }, [setData]);
 
   if (data === null) return null;
 
-  return <LoadoTableContent data={data} setData={setNonNullData} />;
+  return <LoadoTableContent data={data} setData={setData} />;
 }
 
 function LoadoTableContent(props: {

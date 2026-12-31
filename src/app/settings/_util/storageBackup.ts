@@ -1,4 +1,5 @@
-import { StorageKey } from '@/utils/storage';
+import { storage, StorageKey } from '@/utils/storage';
+import { notifyLoadoTableDataChange } from '@/utils/loadoTableData';
 
 const BACKUP_SCHEMA_VERSION = 3;
 const BACKUP_STORAGE_KEYS = [StorageKey.LOADO_TABLE, StorageKey.LOADO_MEMOS] as const;
@@ -82,10 +83,12 @@ export function restoreBackupPayload(backup: TBackupPayload): void {
   for (const key of BACKUP_STORAGE_KEYS) {
     const value = backup.data[key];
     if (value === undefined) {
-      window.localStorage.removeItem(key);
+      storage.local.remove(key);
       continue;
     }
 
-    window.localStorage.setItem(key, JSON.stringify(value));
+    storage.local.set(key, value);
   }
+
+  notifyLoadoTableDataChange();
 }
