@@ -113,6 +113,7 @@ export default function CombatPowerPanel(props: { isOpen: boolean; onClose: () =
       if (appliedCount === 0) return;
       saveLoadoTableData(next);
       toast.success('전투력을 적용했습니다.');
+      onClose();
     } catch {
       toast.error('저장하지 못했습니다. 다시 적용해주세요.');
     }

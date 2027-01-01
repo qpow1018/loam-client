@@ -89,8 +89,12 @@ export default function Header(props: { isBackupReminderVisible?: boolean }) {
         {renderMenu(SETTINGS_MENU)}
       </nav>
 
-      <CombatPowerPanel isOpen={isCombatPowerPanelOpen} onClose={handleClosePanel} />
-      <RewardsPanel isOpen={isRewardsPanelOpen} onClose={handleClosePanel} />
+      {isCombatPowerPanelOpen && (
+        <CombatPowerPanel isOpen={isCombatPowerPanelOpen} onClose={handleClosePanel} />
+      )}
+      {isRewardsPanelOpen && (
+        <RewardsPanel isOpen={isRewardsPanelOpen} onClose={handleClosePanel} />
+      )}
     </header>
   );
 }
